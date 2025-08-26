@@ -111,8 +111,8 @@ export default function Home() {
         body: JSON.stringify({
           command,
           currentMetrics: metrics,
-          pollutionLevel,
-          model: 'llama3.2:1b', // Always use llama3.2:1b
+          pollutionLevel, 
+          model: selectedModel,
         }),
       })
 
@@ -136,7 +136,7 @@ export default function Home() {
         analysis: data.analysis,
         timestamp: new Date(),
         responseTime,
-        model: 'llama3.2:1b' // Always use llama3.2:1b
+        model: selectedModel
       }
       setCommandHistory(prev => [newCommand, ...prev.slice(0, 9)]) // Keep last 10
 
@@ -222,35 +222,45 @@ export default function Home() {
         metrics={metrics} 
         specialEvent={specialEvent}
       />
+
+      {/* Special Event Banner */}
+      {specialEvent && (
+        <div className="absolute top-2 left-1/2 -translate-x-1/2 w-full max-w-2xl z-50 p-4 pointer-events-none">
+          <div className="bg-yellow-400/80 backdrop-blur-sm text-black font-bold text-center p-3 rounded-xl shadow-2xl animate-pulse flex items-center justify-center gap-2">
+            <AlertTriangle size={20} />
+            <p>SPECIAL EVENT: {specialEvent}</p>
+          </div>
+        </div>
+      )}
       
       {/* Pollution Overlay */}
-      <div className="pollution-overlay">
+      <div className="pollution-overlay pointer-events-none">
         {pollutionLevel > 0 && (
           <div 
-            className="absolute inset-0 bg-red-500 opacity-20"
-            style={{ opacity: Math.min(pollutionLevel / 100 * 0.4, 0.4) }}
+            className="absolute inset-0 bg-yellow-900/50 transition-opacity duration-1000"
+            style={{ opacity: Math.min(pollutionLevel / 100 * 0.5, 0.5) }}
           />
         )}
       </div>
 
       {/* Control Panel */}
       <div className="absolute top-4 left-4 z-20">
-        <div className="metrics-panel rounded-lg p-4 mb-4 max-w-sm max-h-[80vh] overflow-y-auto">
-          <h2 className="text-xl font-bold mb-2">AI Earth Controller</h2>
+        <div className="bg-black/60 backdrop-blur-md border border-white/10 rounded-xl shadow-lg p-4 mb-4 max-w-sm max-h-[calc(100vh-8rem)] overflow-y-auto">
+          <h2 className="text-2xl font-bold mb-4">AI Earth Controller</h2>
           
           {/* Simulation Controls */}
           <div className="flex gap-2 mb-4">
             <button
               onClick={() => setIsSimulationRunning(!isSimulationRunning)}
               disabled={isProcessing}
-              className="flex items-center gap-2 px-3 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-600 rounded"
+              className="flex items-center gap-2 px-3 py-2 bg-blue-600 hover:bg-blue-500 disabled:bg-gray-700 disabled:cursor-not-allowed rounded-md transition-colors"
             >
               {isSimulationRunning ? <Pause size={16} /> : <Play size={16} />}
               {isSimulationRunning ? 'Pause' : 'Start'} Auto-Simulation
             </button>
             <button
               onClick={resetEarth}
-              className="flex items-center gap-2 px-3 py-2 bg-green-600 hover:bg-green-700 rounded"
+              className="flex items-center gap-2 px-3 py-2 bg-green-600 hover:bg-green-500 rounded-md transition-colors"
             >
               <RotateCcw size={16} />
               Reset Earth
@@ -267,12 +277,12 @@ export default function Home() {
                 onChange={(e) => setUserInput(e.target.value)}
                 placeholder="Type your environmental command..."
                 disabled={isProcessing}
-                className="flex-1 px-3 py-2 bg-gray-800 border border-gray-600 rounded text-white placeholder-gray-400 disabled:bg-gray-700"
+                className="flex-1 px-3 py-2 bg-gray-800 border border-gray-600 rounded-md text-white placeholder-gray-400 disabled:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-shadow"
               />
               <button
                 type="submit"
                 disabled={isProcessing || !userInput.trim()}
-                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-600 rounded flex items-center gap-2"
+                className="px-4 py-2 bg-blue-600 hover:bg-blue-500 disabled:bg-gray-700 disabled:cursor-not-allowed rounded-md flex items-center gap-2 transition-colors"
               >
                 {isProcessing ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
                 Send
@@ -289,7 +299,7 @@ export default function Home() {
                   key={index}
                   onClick={() => handleExampleClick(example)}
                   disabled={isProcessing}
-                  className="block w-full text-left px-2 py-1 text-xs bg-gray-700 hover:bg-gray-600 disabled:bg-gray-800 rounded text-gray-300 disabled:text-gray-500"
+                  className="block w-full text-left px-3 py-1.5 text-xs bg-gray-700/50 hover:bg-gray-700 disabled:bg-gray-800 rounded-md text-gray-300 disabled:text-gray-500 transition-colors"
                 >
                   {example}
                 </button>
@@ -306,7 +316,7 @@ export default function Home() {
               </h3>
               <div className="space-y-1">
                 {aiThinkingLog.map((step, index) => (
-                  <div key={index} className="text-xs text-gray-400 flex items-center gap-2">
+                  <div key={index} className="text-xs text-gray-400 flex items-center gap-2 font-mono">
                     <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div>
                     {step}
                   </div>
@@ -318,8 +328,8 @@ export default function Home() {
           {/* Current Analysis */}
           {currentAnalysis && (
             <div className="mb-4">
-              <h3 className="text-sm font-semibold mb-2 text-gray-300">Impact Analysis:</h3>
-              <div className="max-h-32 overflow-y-auto bg-gray-800 p-3 rounded">
+              <h3 className="text-sm font-semibold mb-2 text-gray-300 flex items-center gap-2"><Users size={14} /> Impact Analysis:</h3>
+              <div className="max-h-32 overflow-y-auto bg-black/30 p-3 rounded-lg border border-white/10">
                 <div className="text-sm text-gray-300 leading-relaxed whitespace-pre-line">
                   {currentAnalysis}
                 </div>
@@ -336,11 +346,11 @@ export default function Home() {
 
       {/* Command History */}
       <div className="absolute bottom-4 right-4 z-20">
-        <div className="metrics-panel rounded-lg p-4 max-w-md">
+        <div className="bg-black/60 backdrop-blur-md border border-white/10 rounded-xl shadow-lg p-4 max-w-md">
           <h3 className="text-sm font-semibold mb-2 text-gray-300">Recent AI Requests:</h3>
           <div className="space-y-2 max-h-48 overflow-y-auto">
             {commandHistory.map((cmd, index) => (
-              <div key={index} className="text-xs border-l-2 border-blue-500 pl-2">
+              <div key={index} className="text-xs border-l-2 border-blue-400 pl-3 py-1 bg-white/5 rounded-r-md">
                 <div className="text-gray-400 mb-1">
                   <span className="font-semibold">{cmd.model}</span> • {cmd.responseTime.toFixed(1)}s
                 </div>
@@ -357,12 +367,12 @@ export default function Home() {
 
       {/* Model Selection */}
       <div className="absolute bottom-4 left-4 z-20">
-        <div className="metrics-panel rounded-lg p-4">
+        <div className="bg-black/60 backdrop-blur-md border border-white/10 rounded-xl shadow-lg p-4">
           <h3 className="text-sm font-semibold mb-2 text-gray-300">AI Model:</h3>
           <select
             value={selectedModel}
-            onChange={(e) => setSelectedModel('llama3.2:1b')}
-            className="w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded text-white text-sm disabled:bg-gray-700"
+            onChange={(e) => setSelectedModel(e.target.value)}
+            className="w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-md text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-shadow"
           >
             {availableModels.map((model) => (
               <option key={model.id} value={model.id} disabled={model.disabled}>

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     shortcut: "/icon.png",
     apple: "/icon.png",
   },
-};
+};//this is a comment
 
 export const viewport: Viewport = {
   themeColor: [
