@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f0f4f8;
+    background-image: 
+        radial-gradient(circle at 100% 0%, rgba(204, 229, 255, 0.5) 0%, rgba(204, 229, 255, 0) 25%),
+        radial-gradient(circle at 0% 100%, rgba(255, 228, 204, 0.5) 0%, rgba(255, 228, 204, 0) 25%);
+}
+
+.spinner {
+    border-color: transparent;
+    border-top-color: #ffffff;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.main-card {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-gradient {
+    background-image: linear-gradient(to right, #4f46e5, #7c3aed);
+}
+
+.btn-gradient:hover {
+    background-image: linear-gradient(to right, #4338ca, #6d28d9);
+}
