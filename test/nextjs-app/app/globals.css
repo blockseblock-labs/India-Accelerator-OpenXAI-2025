@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Gradient animation */
+@keyframes gradient-x {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.animate-gradient-x {
+  background-size: 200% 200%;
+  animation: gradient-x 15s ease infinite;
+}
+
+/* Glass card effect */
+.glass-card {
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+/* User & AI bubbles */
+.user-bubble {
+  background-color: #7c3aed;
+  color: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  border-radius: 16px;
+  padding: 0.75rem 1rem;
+  max-width: 75%;
+  margin-left: auto;
+}
+
+.ai-bubble {
+  background-color: rgba(255,255,255,0.85);
+  color: #111827;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  border-radius: 16px;
+  padding: 0.75rem 1rem;
+  max-width: 75%;
+  margin-right: auto;
+}
+
+/* Typing animation */
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
+.animate-bounce {
+  display: inline-block;
+  animation: bounce 1.4s infinite ease-in-out both;
+}
+.delay-150 { animation-delay: 0.15s; }
+.delay-300 { animation-delay: 0.3s; }
+
+/* Floating AI avatar (optional) */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
