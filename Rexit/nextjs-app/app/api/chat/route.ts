@@ -1,21 +1,41 @@
-import { NextRequest, NextResponse } from "next/server";
-import ollama from "ollama";
+import { NextResponse } from "next/server";
 
-const model = "llama3";
+export async function POST(req: Request) {
+  const { message } = await req.json();
 
-export async function POST(request: NextRequest) {
   try {
-
-    const data = await request.json();
-    const response = await ollama.chat({
-      model,
-      messages: [{ role: "user", content: data.message }],
+    const response = await fetch("http://localhost:11434/api/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "llama3", // 👈 Ollama model name
+        prompt: message,
+      }),
     });
-    return NextResponse.json({ message: response.message.content });
-  } catch (error: any) {
-    return NextResponse.json(
-      { error: error.message ?? JSON.stringify(error) },
-      { status: 500 }
-    );
+
+    const reader = response.body?.getReader();
+    let fullText = "";
+
+    if (reader) {
+      const decoder = new TextDecoder();
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        const chunk = decoder.decode(value);
+        try {
+          const json = JSON.parse(chunk);
+          if (json.response) {
+            fullText += json.response;
+          }
+        } catch {
+          // ignore incomplete chunks
+        }
+      }
+    }
+
+    return NextResponse.json({ reply: fullText || "⚠️ No response from LLaMA-3" });
+  } catch (error) {
+    console.error(error);
+    return NextResponse.json({ reply: "⚠️ Error connecting to Ollama." });
   }
 }

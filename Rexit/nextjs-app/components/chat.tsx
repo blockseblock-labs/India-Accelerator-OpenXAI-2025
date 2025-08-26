@@ -1,53 +1,40 @@
 "use client";
+import React, { useState } from "react";
+import ChatMessage from "./ChatMessage";
+import ChatInput from "./ChatInput";
 
-import { useState } from "react";
+export default function Chat() {
+  const [messages, setMessages] = useState<{ sender: "user" | "bot"; text: string }[]>([]);
 
-export function Chat() {
-  const [message, setMessage] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [response, setResponse] = useState("");
-  const [error, setError] = useState("");
+  const sendMessage = async (message: string) => {
+    setMessages((prev) => [...prev, { sender: "user", text: message }]);
+
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message }),
+      });
+      const data = await res.json();
+      setMessages((prev) => [...prev, { sender: "bot", text: data.reply }]);
+    } catch {
+      setMessages((prev) => [...prev, { sender: "bot", text: "⚠️ Error contacting AI" }]);
+    }
+  };
 
   return (
-    <div>
-      {error && <span style={{ color: "red" }}>{error}</span>}
-      <span>{response}</span>
-      <div>
-        <input
-          disabled={loading}
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-        />
-        <button
-          disabled={loading}
-          onClick={() => {
-            setLoading(true);
-            setMessage("");
-            fetch("/api/chat", {
-              method: "POST",
-              body: JSON.stringify({
-                message,
-              }),
-            })
-              .then(async (res) => {
-                if (res.ok) {
-                  await res.json().then((data) => {
-                    setError("");
-                    setResponse(data.message);
-                  });
-                } else {
-                  await res.json().then((data) => {
-                    setError(data.error);
-                    setResponse("");
-                  });
-                }
-              })
-              .finally(() => setLoading(false));
-          }}
-        >
-          Send
-        </button>
+    <div className="max-w-lg mx-auto bg-white shadow-lg rounded-2xl p-4 mt-10">
+      <h1 className="text-2xl font-bold mb-4 flex items-center gap-2">
+        🤖 Rexit Chatbot
+      </h1>
+
+      <div className="h-80 overflow-y-auto border p-2 mb-4 rounded-xl bg-gray-50">
+        {messages.map((msg, idx) => (
+          <ChatMessage key={idx} sender={msg.sender} text={msg.text} />
+        ))}
       </div>
+
+      <ChatInput onSend={sendMessage} />
     </div>
   );
 }
