@@ -3,16 +3,20 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --foreground-rgb: 255, 255, 255; /* Bright foreground for better visibility */
+  --background-start-rgb: 34, 34, 34; /* Darker start for a more immersive feel */
+  --background-end-rgb: 0, 0, 0; /* Deep black for a dramatic effect */
+  --highlight-color: 255, 215, 0; /* Gold for highlights */
+  --shadow-color: rgba(0, 0, 0, 0.5); /* Shadow for depth */
+  --button-bg: rgba(255, 215, 0, 0.8); /* Button background */
+  --button-hover-bg: rgba(255, 215, 0, 1); /* Button hover background */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+    --foreground-rgb: 255, 255, 255; /* White text for dark mode */
+    --background-start-rgb: 0, 0, 0; /* Black start for dark mode */
+    --background-end-rgb: 34, 34, 34; /* Dark gray end for dark mode */
   }
 }
 
@@ -20,14 +24,52 @@ body {
   color: rgb(var(--foreground-rgb));
   background: linear-gradient(
       to bottom,
-      transparent,
+      rgba(var(--background-start-rgb), 0.8),
       rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+    );
+  font-family: 'Press Start 2P', cursive; /* Retro game font */
+  animation: backgroundAnimation 10s infinite alternate; /* Background animation */
+}
+
+@keyframes backgroundAnimation {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 100% 100%;
+  }
 }
 
 #gameCanvas {
   image-rendering: pixelated;
   image-rendering: -moz-crisp-edges;
   image-rendering: crisp-edges;
-} 
+  border: 5px solid rgba(var(--highlight-color), 0.8); /* Highlight border */
+  box-shadow: 0 0 20px var(--shadow-color); /* Shadow for depth */
+  transition: transform 0.2s; /* Smooth scaling on hover */
+}
+
+#gameCanvas:hover {
+  transform: scale(1.05); /* Slightly enlarge on hover */
+}
+
+button {
+  background-color: rgba(var(--button-bg));
+  color: rgb(var(--foreground-rgb));
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s; /* Smooth transitions */
+  box-shadow: 0 4px 10px var(--shadow-color); /* Button shadow */
+}
+
+button:hover {
+  background-color: rgba(var(--button-hover-bg));
+  transform: translateY(-2px); /* Lift effect on hover */
+}
+
+button:active {
+  transform: translateY(1px); /* Press effect */
+}
