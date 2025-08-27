@@ -238,11 +238,6 @@ export default function Home() {
           </div>
         )}
       </div>
-
-      {/* Footer */}
-      <footer className="mt-12 text-sm text-gray-500 dark:text-gray-400">
-        Made with ❤️ using Next.js + TailwindCSS
-      </footer>
     </main>
   );
 }
