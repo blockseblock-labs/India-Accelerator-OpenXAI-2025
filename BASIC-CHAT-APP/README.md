@@ -13,7 +13,7 @@ A simple React-based chat application with a Node.js/Express backend and OpenAI 
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/Prateek-Shetty/India-Accelerator-OpenXAI-2025.git
+git clone https://github.com/mitravind07/India-Accelerator-OpenXAI-2025
 cd India-Accelerator-OpenXAI-2025/0001_BASIC-CHAT-APP
 ```
 
