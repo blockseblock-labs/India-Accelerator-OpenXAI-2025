@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+@keyframes rainbow-border {
+  0% { border-image: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00, #ff4500) 1; }
+  25% { border-image: linear-gradient(45deg, #ff00ff, #ffff00, #ff4500, #00ffff) 1; }
+  50% { border-image: linear-gradient(45deg, #ffff00, #ff4500, #00ffff, #ff00ff) 1; }
+  75% { border-image: linear-gradient(45deg, #ff4500, #00ffff, #ff00ff, #ffff00) 1; }
+  100% { border-image: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00, #ff4500) 1; }
+}
+/* for reverse */
+/* @keyframes rainbow-border-reverse {
+  0% { border-image: linear-gradient(45deg, #ff4500, #ffff00, #ff00ff, #00ffff) 1; }
+  25% { border-image: linear-gradient(45deg, #00ffff, #ff4500, #ffff00, #ff00ff) 1; }
+  50% { border-image: linear-gradient(45deg, #ff00ff, #00ffff, #ff4500, #ffff00) 1; }
+  75% { border-image: linear-gradient(45deg, #ffff00, #ff00ff, #00ffff, #ff4500) 1; }
+  100% { border-image: linear-gradient(45deg, #ff4500, #ffff00, #ff00ff, #00ffff) 1; }
+} */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+.bg-gold {
+  background: linear-gradient(135deg, #EAC8A6, #FBF5DE);
+}
