@@ -2,7 +2,7 @@
 
 A Next.js template for building amazing games! This template provides a canvas-based game interface with modern styling and ready-to-use components.
 
-## Features
+## Feature s
 
 - **Canvas Game Area**: Ready-to-use HTML5 canvas for game development
 - **Game Controls**: Start and reset buttons with hover effects
