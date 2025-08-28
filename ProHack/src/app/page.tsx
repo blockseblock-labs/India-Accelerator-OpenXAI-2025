@@ -55,16 +55,39 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen bg-red-600 flex items-center justify-center p-4">
-      <div className="bg-white rounded-lg shadow-2xl p-8 max-w-md w-full">
-        <h1 className="text-3xl font-bold text-center text-red-600 mb-6">
+    <main className="min-h-screen bg-[#1A1D4E] flex items-center justify-center p-4">
+      <div className="bg-white/20 rounded-lg shadow-2xl p-8 max-w-md w-full">
+        <h1 className="text-3xl font-bold text-center text-white mb-6">
           🔥 HOT or NOT 🔥
         </h1>
         
         <div className="space-y-6">
           {/* File Upload */}
-          <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
-            <input
+          {/* <div className="border-2 border-dashed rounded-lg p-6 text-center" style={{
+  borderColor: '#3D74B6',
+  boxShadow: '0 0 20px rgba(255, 255, 255, 0.6), 0 0 40px rgba(61, 116, 182, 0.4), 0 0 60px rgba(255, 255, 255, 0.3)',
+  background: 'rgba(61, 116, 182, 0.1)'
+  }}> */}
+  {/* breathing effect */}
+  {/* <div className="absolute inset-0 rounded-lg animate-pulse" style={{
+    background: 'linear-gradient(45deg, #00ffff, #ff00ff, #ffff00, #ff4500)',
+    filter: 'blur(8px)',
+    opacity: 0.7
+  }}></div>
+  <div className="relative border-2 border-dashed rounded-lg p-6 text-center" style={{
+    borderColor: 'rgba(255, 255, 255, 0.3)',
+    background: 'rgba(0, 0, 0, 0.3)',
+    backdropFilter: 'blur(10px)'
+  }}> */}
+  <div className="border-2 border-dashed rounded-lg p-6 text-center" style={{
+  borderImage: 'linear-gradient(45deg, #00ffff, #ff00ff, #ffff00, #ff4500) 1',
+  borderImageSlice: 1,
+  animation: 'rainbow-border 3s linear infinite',
+  background: 'transparent'
+}}>
+
+  
+              <input
               type="file"
               accept="image/*"
               onChange={handleFileSelect}
@@ -75,12 +98,12 @@ export default function Home() {
               htmlFor="image-upload"
               className="cursor-pointer block"
             >
-              <div className="text-gray-600">
+              <div className="text-white">
                 <svg className="mx-auto h-12 w-12 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                 </svg>
                 <p className="text-lg font-medium">Click to upload an image</p>
-                <p className="text-sm text-gray-500">PNG, JPG, GIF up to 10MB</p>
+                <p className="text-sm text-white">PNG, JPG, GIF up to 10MB</p>
               </div>
             </label>
           </div>
