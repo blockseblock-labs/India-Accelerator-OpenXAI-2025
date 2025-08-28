@@ -187,3 +187,7 @@ This project is part of the OpenxAI Global AI Accelerator.
 *"The best time to plant a tree was 20 years ago. The second best time is now."*
 
 **🌍 Dead-Earth Project - AI-Controlled Climate Change Simulation** 
+
+#go to env
+#go to app
+*npm -i
