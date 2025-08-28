@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import ollama from "ollama";
+import { Buffer } from "buffer";
 
 export async function POST(request: NextRequest) {
   try {
@@ -9,7 +10,6 @@ export async function POST(request: NextRequest) {
     if (!file) {
       return NextResponse.json({ error: "No image file provided" }, { status: 400 });
     }
-
     // Convert file to base64
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
