@@ -121,7 +121,7 @@ export default function Home() {
               <div className={`text-6xl font-bold mb-2 ${
                 result.verdict === "HOT" ? "text-red-600" : "text-gray-600"
               }`}>
-                {result.verdict === "HOT" ? "🔥 HOT 🔥" : "❌ NOT ❌"}
+                {result.verdict === "HOT" ? "🔥 HOT 🔥" : "❌ NOT ❌ 1"}
               </div>
               <div className="text-lg font-medium text-gray-700 mb-4">
                 {result.description}
