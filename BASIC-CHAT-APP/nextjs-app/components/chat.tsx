@@ -10,7 +10,7 @@ export function Chat() {
 
   return (
     <div>
-      {error && <span style={{ color: "red" }}>{error}</span>}
+      {error && <span style={{ color: "blue" }}>{error}</span>}
       <span>{response}</span>
       <div>
         <input
