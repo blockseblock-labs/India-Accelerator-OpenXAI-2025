@@ -1,23 +1,30 @@
-# 💬 Social Network Template
+# 📒 Career Suite
 
-A Next.js template for building social media AI applications! This template provides three powerful social tools: Caption Generator, Mood Checker, and Hashtag Suggestor.
+A Next.js app template for building Career AI Applications! This template provides three powerful career tools: Cover Letter Generator, Skills Rout Analyser, and Resume Builder.
 
-## Features
+## Features 
 
-### 📸 Caption Generator
-- **Instagram-Ready Captions**: Upload any image and get creative captions
-- **AI-Powered**: Smart captions that match your image content
-- **Copy & Share**: One-click copying for easy social sharing
+- **Clean Reset**: Clear all inputs with a single click
+- **Instant Editing**: Easily switch between view and edit mode before finalizing your cover letter
+- **Smart Clipboard**: One-click copy to clipboard for quick pasting into applications
+- **Customized Download**: download in your choice of format eg. txt, word or pdf
+- **Responsive UI**: Clean and modern interface built for fast, intuitive usage
 
-### 😊 Mood Checker  
-- **Sentiment Analysis**: Paste any text and get mood analysis
-- **Emoji Feedback**: Visual representation of detected emotions
-- **Social Insights**: Perfect for monitoring social media content
+### ✉️ Cover Letter Generator
+- **Job-Ready Cover Letter**: Input your bio/resume and job description get the output cover letter
+- **Voice Input Ready**: Mic button available for voice-to-text resume input 
+- **AI-Powered**: Smart content is yielded to match with job description
 
-### #️⃣ Hashtag Suggestor
-- **Trending Tags**: Get relevant hashtags for your content
-- **Smart Suggestions**: AI recommends the best hashtags for reach
-- **Copy Ready**: Formatted hashtags ready to paste
+### 🧠 Skills Rout Analyser 
+- **Role-Based Insights**: Get a tailored skillset analysis based on your desired job title
+- **Instant Roadmap**: Auto-generated learning roadmap to help close the skills gap
+- **Smart Skill Breakdown**: View a clean, clickable list of required skills with direct links to learning resources
+- **One-Click Flowcharts**: Visualize your roadmap as a flowchart for better planning
+
+### 📄 Resume Builder
+- **Smart Resume Generator**: Instantly convert your inputs into a professional resume
+- **AI Polishing**: Optionally improve tone and structure using AI-enhanced formatting
+- **Editable Fields**: Customize your name, title, contact, experience, education, and skills
 
 ## 🚀 Getting Started
 
@@ -46,50 +53,61 @@ npm run dev
 nextjs-app/
 ├── app/
 │   ├── api/
-│   │   ├── caption-generator/
-│   │   │   └── route.ts          # Image caption generation
-│   │   ├── mood-checker/
-│   │   │   └── route.ts          # Text sentiment analysis
-│   │   └── hashtag-suggestor/
-│   │       └── route.ts          # Hashtag recommendations
-│   ├── globals.css               # Global styles
-│   ├── layout.tsx                # Root layout component
-│   └── page.tsx                  # Main interface with all features
-├── package.json                  # Dependencies and scripts
-└── tsconfig.json                 # TypeScript configuration
+│   │   ├── cover-letter/
+│   │   │   └── route.ts           # generates AI tailored cover-letter
+│   │   ├── generate-mermaid/
+│   │   │   └── route.ts           # generate flowchart for skills pathway to job role
+│   │   └── resume/
+│   │   |    └── route.ts          # build Resume 
+|   |   |__ skills-gap/
+|   |        |___ route.ts         # skills roadmap to job role
+|   |__ components/
+|   |        |__ CoverLetter.tsx   # cover letter UI
+|   |        |__ ResumeBuilder.tsx # resume UI
+|   |        |__ SkillsGap.tsx     # Skills route UI
+|   |__ Utils/
+|   |        |__downloadUtils.ts   # download functions for txt, word, pdf
+│   ├── globals.css                # Global styles
+│   ├── layout.tsx                 # Root layout component
+│   └── page.tsx                   # Main interface with all features
+├── package.json                   # Dependencies and scripts
+|__ tsconfig.json                  # TypeScript configuration
+|__ inputs.txt                     # sample inputs for testing
+|__ README.md
+
 ```
 
 ## 🎯 How to Use
 
 ### Caption Generator
-1. Click on the "Caption Generator" tab
-2. Upload an image or paste an image URL
-3. Click "Generate Caption"
-4. Copy your AI-generated caption for social media
+1. Click on the "Cover Letter" tab
+2. Upload Bio/Resume and Job fescription as input
+3. Click "Generate Cover Letter"
+4. Edit, copy or download in your choice of format 
 
-### Mood Checker
-1. Select the "Mood Checker" tab
-2. Paste a tweet, comment, or any text
-3. Click "Check Mood"
-4. See the detected emotion with visual feedback
+### Skills Route
+1. Select the "Skills Route" tab
+2. Input your prefered Job Role
+3. Click "Analyse Skills"
+4. See the analysed roadmap and click flowchart button to vie flowchart
 
-### Hashtag Suggestor
-1. Go to the "Hashtag Suggestor" tab
-2. Type keywords about your post content
-3. Click "Suggest Hashtags"
-4. Copy the recommended hashtags
+### Resume Builder
+1. Go to the "Resume Builder" tab
+2. Input fields e.g. name, title, experience etc
+3. Click "Build Resume"
+4. copy or download
 
 ## 🤖 AI Model
 
-This template uses Ollama with the `llama3.2:1b` model for all AI operations. Make sure you have Ollama installed and the model downloaded:
+This template uses Ollama with the `llama3:latest` model for all AI operations. Make sure you have Ollama installed and the model downloaded:
 
 ```bash
-ollama pull llama3.2:1b
+ollama pull llama3:latest
 ```
 
 ## 🎨 Customization
 
-- Modify the UI in `app/page.tsx`
+- Modify the UI in `app/page.tsx` 
 - Adjust AI prompts in the API routes
 - Customize styling in `app/globals.css`
 - Add more social features by creating new API endpoints
@@ -100,11 +118,12 @@ ollama pull llama3.2:1b
 - **TypeScript**: Type safety
 - **Tailwind CSS**: Styling
 - **Ollama**: Local AI model integration
+- **mermaid CLI**: for flowcharts
+- **jsPDF**: for PDF download and formatting
 
-## 📱 Social Media Use Cases
+## 📱 Career Suite Application Use Cases
 
-- **Content Creators**: Generate captions and hashtags
-- **Social Media Managers**: Analyze post sentiment
-- **Influencers**: Optimize content for engagement
-- **Brands**: Maintain consistent social voice
-- **Community Managers**: Monitor mood and sentiment 
+- **Job Seekers**: Generate effective and to the point cover letters and resume
+- **Freshers & students**: Personalized Skill Gap Analysis
+- **AI-Powered Resume Creation**: Build your resume in minutes 
+- **Modular**: All-in-One Productivity Tool

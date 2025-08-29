@@ -2,37 +2,29 @@
 
 Name: Alex Johnson
 Title: Software Engineer
-
 Experience:
 - Developed and maintained full-stack web applications using React, Node.js, and MongoDB.
 - Implemented RESTful APIs and integrated third-party services.
 - Improved application performance by 25% through code optimization and caching strategies.
-
 Education:
 - B.Sc. in Computer Science, University of California, 2019
-
 Skills:
 JavaScript, TypeScript, React, Next.js, Node.js, Express, MongoDB, REST API, Git, Docker
 
 - Job Description
 
 Job Title: Frontend Developer
-
 Company: TechWave Solutions
-
 Job Description:
 We are seeking a skilled Frontend Developer with experience in building modern, responsive web applications. The ideal candidate will have a strong understanding of React, TypeScript, and Next.js.
-
 Responsibilities:
 - Develop and maintain user-facing features using React and Next.js.
 - Collaborate with designers and backend developers to deliver high-quality products.
 - Optimize applications for speed and scalability.
-
 Requirements:
 - 2+ years of experience in frontend development.
 - Strong proficiency in JavaScript, TypeScript, React, and Next.js.
 - Knowledge of RESTful APIs and Git version control.
-
 Preferred:
 - Experience with Tailwind CSS and Docker.
 

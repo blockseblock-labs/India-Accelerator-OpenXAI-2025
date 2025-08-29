@@ -3,12 +3,12 @@
 @tailwind utilities;
 
 .animated-bg {
-  background: linear-gradient(-45deg, #0a0a0a, #294389, #3855b4, #2f507a, rgba(255,255,255,0.05));
-  background-size: 400% 400%;
-  animation: gradientShift 6s ease-in-out infinite;
+background: linear-gradient(-30deg, #103681, #134ba4, #174eb6, #4377c9, #1f3b73);
+  background-size: 300% 300%;
+  animation: gradientFlow 25s ease-in-out infinite;
 }
 
-@keyframes gradientShift {
+@keyframes gradientFlow {
   0% {
     background-position: 0% 50%;
   }
@@ -18,4 +18,14 @@
   100% {
     background-position: 0% 50%;
   }
+}
+
+
+.invisible-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+.invisible-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
 }

@@ -1,70 +1,31 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextResponse } from "next/server";
 
-export async function POST(req: NextRequest) {
+{/* API for skill route Analyzer */}
+export async function POST(req: Request) {
   try {
-    const { text } = await req.json()
-
-    if (!text) {
-      return NextResponse.json(
-        { error: 'Text is required' },
-        { status: 400 }
-      )
+    const { targetRole } = await req.json();
+    if (!targetRole) {
+      return NextResponse.json({ error: "Target role is required" }, { status: 400 });
     }
-
-    const prompt = `Analyze the mood and sentiment of the following text: "${text}"
-
-Classify the mood as one of these options: happy, sad, angry, excited, neutral, anxious, love, frustrated
-
-Respond with ONLY the mood word, nothing else. Pick the best single word that describes the overall sentiment.`
-
-    const response = await fetch('http://localhost:11434/api/generate', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+    const ollamaResponse = await fetch("http://localhost:11434/api/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: 'llama3',
-        prompt: prompt,
+        model: "llama3:latest",
+        prompt: `You are an expert career advisor. Based on the role provided, create a professional roadmap document in plain text.Include:
+          1. Title: "Skill Roadmap for ${targetRole}"
+          2. Section 1: "Essential Skills" – List 6-8 skills as bullet points.
+          3. Section 2: "Learning Flow" – Provide 4-6 steps guiding how to learn these skills (each step should be 2-3 lines, practical and actionable).
+          DO NOT include JSON or code formatting. Just text.
+          Role: ${targetRole}`,
         stream: false,
       }),
-    })
-
-    if (!response.ok) {
-      throw new Error('Failed to get response from Ollama')
-    }
-
-    const data = await response.json()
-    
-    // Clean up the response to get just the mood
-    let mood = data.response?.toLowerCase().trim() || 'neutral'
-    
-    // Extract just the first word if there are multiple words
-    mood = mood.split(' ')[0]
-    
-    // Map to emoji
-    const moodEmojis: { [key: string]: string } = {
-      'happy': '😊',
-      'sad': '😢',
-      'angry': '😠',
-      'excited': '🤩',
-      'neutral': '😐',
-      'anxious': '😰',
-      'love': '😍',
-      'frustrated': '😤'
-    }
-    
-    const emoji = moodEmojis[mood] || '😐'
-    
-    return NextResponse.json({ 
-      mood: mood,
-      emoji: emoji,
-      confidence: 'high'
-    })
+    });
+    const raw = await ollamaResponse.json();
+    const textResponse = raw.response.trim();
+    return NextResponse.json({ content: textResponse });
   } catch (error) {
-    console.error('Mood Checker API error:', error)
-    return NextResponse.json(
-      { error: 'Failed to analyze mood' },
-      { status: 500 }
-    )
+    console.error("API Error:", error);
+    return NextResponse.json({ error: "Server error" }, { status: 500 });
   }
-} 
+}
