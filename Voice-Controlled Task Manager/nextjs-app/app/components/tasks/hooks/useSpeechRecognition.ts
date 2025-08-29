@@ -28,7 +28,13 @@ export const useSpeechRecognition = (
 
   const toggleListening = useCallback(() => {
     if (isListening) {
-      recognitionRef.current?.stop();
+      try {
+        recognitionRef.current?.stop();
+      } catch (error) {
+        console.error('Error stopping speech recognition:', error);
+      } finally {
+        setIsListening(false);
+      }
     } else {
       try {
         recognitionRef.current = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
@@ -60,8 +66,14 @@ export const useSpeechRecognition = (
         };
 
         recognitionRef.current.onend = () => {
+          // Only restart if we're still supposed to be listening
           if (isListening) {
-            recognitionRef.current?.start();
+            try {
+              recognitionRef.current?.start();
+            } catch (error) {
+              console.error('Error restarting speech recognition:', error);
+              setIsListening(false);
+            }
           }
         };
 
