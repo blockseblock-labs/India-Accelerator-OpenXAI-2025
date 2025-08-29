@@ -1,12 +1,31 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
 # Dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
 **/node_modules/
 node_modules/
 
+# Testing
+/coverage
+**/coverage/
+**/.nyc_output
+.nyc_output
+
 # Next.js build output
-**/.next/
-.next/
+/.next/
+/out/
+**/.next
+.next
 
 # Production builds
+/build
 **/build/
 build/
 **/dist/
@@ -18,8 +37,13 @@ dist/
 .env.development.local
 .env.test.local
 .env.production.local
+.env*
 
 # Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 **/npm-debug.log*
 **/yarn-debug.log*
 **/yarn-error.log*
@@ -30,14 +54,6 @@ dist/
 **/*.pid
 **/*.seed
 **/*.pid.lock
-
-# Coverage directory used by tools like istanbul
-**/coverage/
-coverage/
-
-# nyc test coverage
-**/.nyc_output
-.nyc_output
 
 # Dependency directories
 **/jspm_packages/
@@ -73,21 +89,15 @@ jspm_packages/
 **/.yarn-integrity
 .yarn-integrity
 
-# parcel-bundler cache (https://parceljs.org/)
+# Parcel cache
 **/.cache
 **/.parcel-cache
 .cache
 .parcel-cache
 
-# Next.js build output
-**/.next
-.next
-
 # Nuxt.js build / generate output
 **/.nuxt
-**/dist
 .nuxt
-dist
 
 # Gatsby files
 **/.cache/
@@ -135,6 +145,13 @@ temp/
 ehthumbs.db
 Thumbs.db
 
+# Vercel
+.vercel
+
+# Typescript
+*.tsbuildinfo
+next-env.d.ts
+
 # Ollama models
 **/*.gguf
 *.gguf
@@ -143,4 +160,5 @@ Thumbs.db
 **/result
 **/result-*
 result
-result-* 
+result-*
+node_modules
