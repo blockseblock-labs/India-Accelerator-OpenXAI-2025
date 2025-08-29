@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------- Root variables ---------------- */
+:root {
+  --bg: 255 255 255;
+  --fg: 17 24 39;
+}
+
+html, body, :root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden; /* ✅ Prevent horizontal scrolling */
+}
+
+body {
+  color: rgb(var(--fg));
+  background-color: rgb(var(--bg));
+  font-family: system-ui, sans-serif;
+}
+
+/* Nice focus outline for accessibility */
+* {
+  @apply outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-400;
+}
+
+/* ---------------- Fullscreen Background ---------------- */
+.main-bg {
+  position: fixed;       /* ✅ always full viewport */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  transition: background 0.5s ease-in-out;
+  z-index: -1; /* ✅ keeps background behind content */
+}
+
+/* Overlay for readability */
+.main-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.3);
+  z-index: -1;
+}
+
+/* ---------------- Content Wrapper ---------------- */
+.page-content {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh; /* ✅ ensures content fills viewport */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* ---------------- Background images ---------------- */
+.bg-default { background-image: url('/image/default.png'); background-color: #333; }
+.bg-sunny { background-image: url('/image/sunny.png'); }
+.bg-rainy { background-image: url('/image/rainy.png'); }
+.bg-forest { background-image: url('/image/forest.png'); }
+.bg-flowers { background-image: url('/image/flowers.png'); }
+.bg-ocean { background-image: url('/image/ocean.png'); }
+.bg-mountains { background-image: url('/image/mountains.png'); }
+.bg-stars { background-image: url('/image/stars.png'); }
+.bg-friendship { background-image: url('/image/friendship.png'); }
+.bg-love { background-image: url('/image/love.jpg'); }
+.bg-happiness { background-image: url('/image/happiness.png'); }
+.bg-sad { background-image: url('/image/sad.jpg'); }
+.bg-motivation { background-image: url('/image/motivation.jpg'); }
+.bg-wisdom { background-image: url('/image/wisdom.jpg'); }
+.bg-patience { background-image: url('/image/patience.jpg'); }
+.bg-hardwork { background-image: url('/image/hardwork.png'); }
+.bg-success { background-image: url('/image/success.jpg'); }
+.bg-failure { background-image: url('/image/failure.png'); }
+.bg-learning { background-image: url('/image/learning.jpg'); }
+
