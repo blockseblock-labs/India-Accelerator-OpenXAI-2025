@@ -1,0 +1,3 @@
+llama3:latest 
+# Optional note: if you prefer local generation, run an Ollama compatible server with this model
+# and point your frontend to that server instead of OpenAI.
