@@ -1,73 +1,75 @@
 import { NextRequest, NextResponse } from "next/server";
-import ollama from "ollama";
+import fs from "fs/promises";
 
-export async function POST(request: NextRequest) {
+export async function POST(req: NextRequest) {
   try {
-    const formData = await request.formData();
-    const file = formData.get("image") as File;
-    
+    // Parse the multipart form data
+    const formData = await req.formData();
+    const file = formData.get("image") as File | null;
+
     if (!file) {
-      return NextResponse.json({ error: "No image file provided" }, { status: 400 });
+      return NextResponse.json({ error: "No image uploaded" }, { status: 400 });
     }
 
-    // Convert file to base64
-    const bytes = await file.arrayBuffer();
-    const buffer = Buffer.from(bytes);
+    // Convert file to buffer and then to base64
+    const arrayBuffer = await file.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
     const base64Image = buffer.toString("base64");
 
-    // Use Ollama to analyze the image
-    const response = await ollama.chat({
-      model: "llava:latest", // Using LLaVA for image analysis
-      messages: [
-        {
-          role: "user",
-          content: `Look at this image and tell me:
-1. What do you see? (person, animal, object, scene, etc.)
-2. Is it HOT or NOT?
+    // Prompt for Llava
+    const prompt = `Analyze this meal image. Estimate total calories, nutrient breakdown (carbs, protein, fat, fiber in grams), and suggest what could be added to make it more nutritious. Output in JSON: {"calories": number, "nutrients": {"carbs": number, "protein": number, "fat": number, "fiber": number}, "suggestions": "string"}`;
 
-Please respond in this format:
-Description: [brief description of what you see]
-Verdict: [HOT or NOT]`,
-          images: [base64Image]
-        }
-      ]
+    const ollamaRes = await fetch("http://localhost:11434/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "llava",
+        messages: [
+          {
+            role: "user",
+            content: prompt,
+            images: [base64Image],
+          },
+        ],
+        stream: false,
+        options: { temperature: 0.7 },
+      }),
     });
 
-    const result = response.message.content?.trim();
-    
-    // Parse the response to extract description and verdict
-    let description = "Unknown";
-    let verdict = "NOT";
-    
-    if (result) {
-      // Extract description
-      const descMatch = result.match(/Description:\s*(.+?)(?:\n|$)/i);
-      if (descMatch) {
-        description = descMatch[1].trim();
-      }
-      
-      // Extract verdict
-      const verdictMatch = result.match(/Verdict:\s*(HOT|NOT)/i);
-      if (verdictMatch) {
-        verdict = verdictMatch[1].toUpperCase();
-      } else if (result.toUpperCase().includes("HOT")) {
-        verdict = "HOT";
-      }
+    if (!ollamaRes.ok) {
+      const errorText = await ollamaRes.text();
+      console.error("Ollama API error:", errorText);
+      return NextResponse.json({ error: "Ollama API failed: " + errorText }, { status: ollamaRes.status });
     }
 
-    return NextResponse.json({ 
-      verdict,
-      description,
-      fullResponse: result,
-      filename: file.name 
-    });
+    const responseText = await ollamaRes.text();
+    console.log("Raw response:", responseText);
 
-  } catch (error: unknown) {
-    console.error("Error analyzing image:", error);
-    const errorMessage = error instanceof Error ? error.message : "Failed to analyze image";
-    return NextResponse.json(
-      { error: errorMessage },
-      { status: 500 }
-    );
+    let ollamaData;
+    try {
+      ollamaData = JSON.parse(responseText);
+    } catch (parseError) {
+      console.error("JSON parse error:", parseError);
+      return NextResponse.json({ error: "Invalid response from Ollama" }, { status: 500 });
+    }
+
+    const parsed = ollamaData.message?.content;
+    if (!parsed) {
+      return NextResponse.json({ error: "No content in response" }, { status: 500 });
+    }
+
+    // Parse the JSON string from the content
+    let result;
+    try {
+      result = JSON.parse(parsed);
+    } catch (parseError) {
+      console.error("JSON parse error in content:", parseError);
+      return NextResponse.json({ error: "Invalid JSON in Ollama response" }, { status: 500 });
+    }
+
+    return NextResponse.json(result);
+  } catch (error) {
+    console.error("Analyze route error:", error);
+    return NextResponse.json({ error: "Analysis failed" }, { status: 500 });
   }
-} 
+}
