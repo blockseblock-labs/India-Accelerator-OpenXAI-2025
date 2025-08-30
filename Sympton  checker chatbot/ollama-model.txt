@@ -1,0 +1,31 @@
+# Ollama Model Configuration
+
+## Recommended Models for Symptom Checker
+
+### Primary Model
+- **Model**: llama2
+- **Size**: 7B parameters
+- **Use Case**: General symptom analysis and health guidance
+
+### Alternative Models
+- **mistral**: Better for complex medical reasoning
+- **codellama**: Good for structured medical information
+- **vicuna**: Conversational and empathetic responses
+
+## Installation Commands
+
+```bash
+# Install llama2 (recommended)
+ollama pull llama2
+
+# Alternative models
+ollama pull mistral
+ollama pull codellama
+ollama pull vicuna
+```
+
+## Usage
+The application will automatically connect to Ollama running on localhost:11434
+Make sure Ollama is running before starting the application:
+```bash
+ollama serve
