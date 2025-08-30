@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Neon Hackathon Theme */
+:root {
+  --bg-dark: #0a0a0f;
+  --neon-blue: #00f7ff;
+  --neon-pink: #ff00ff;
+  --neon-green: #39ff14;
+  --text-light: #e5e5e5;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  @apply bg-[var(--bg-dark)] text-[var(--text-light)] font-sans;
+  background-image:
+    radial-gradient(circle at top left, rgba(0,247,255,0.15), transparent 40%),
+    radial-gradient(circle at top right, rgba(255,0,255,0.12), transparent 45%),
+    radial-gradient(circle at bottom left, rgba(57,255,20,0.12), transparent 45%);
+  background-attachment: fixed;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 0.75rem;
+  box-shadow: 0 0 20px rgba(0, 247, 255, 0.15);
+}
+
+/* Small helpers */
+.link {
+  @apply hover:text-[var(--neon-blue)] transition-colors;
+}
