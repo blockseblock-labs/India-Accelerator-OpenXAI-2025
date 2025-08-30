@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+/* 🌈 Default (light / neutral) */
+:root {
+  --background: linear-gradient(135deg, #667eea, #764ba2); /* Indigo → Purple */
+  --foreground: #1a1a1a;
+}
+
+/* 👓 Fonts */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans, 'Inter', sans-serif);
+  --font-mono: var(--font-geist-mono, 'Fira Code', monospace);
+}
+
+/* 🌙 Dark mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: linear-gradient(135deg, #068c2c, #097995, #203a43); /* Teal → Blue → Dark Navy */
+    --foreground: #e4e4e4;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  margin: 0;
+  transition: background 0.6s ease, color 0.6s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 🪟 Card with Glassmorphism */
+.card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.25rem;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(14px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+}
+
+/* ✨ Buttons with gradient glow */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  background: linear-gradient(135deg, #36d1dc, #5b86e5); /* Teal → Blue */
+  color: white;
+  font-weight: 600;
+  border-radius: 9999px;
+  transition: all 0.3s ease;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(91, 134, 229, 0.5);
+}
+
+.btn:hover {
+  background: linear-gradient(135deg, #5b86e5, #36d1dc);
+  transform: scale(1.07);
+  box-shadow: 0 6px 20px rgba(91, 134, 229, 0.7);
+}
