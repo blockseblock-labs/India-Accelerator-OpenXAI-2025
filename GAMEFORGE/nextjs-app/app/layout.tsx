@@ -5,8 +5,8 @@ import './globals.css'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Game Jam Template',
-  description: 'A template for building amazing games',
+  title: 'Pong-Tastic!',
+  description: 'Enter a prompt to generate a game',
 }
 
 export default function RootLayout({
