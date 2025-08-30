@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Smooth fonts */
+html,
+body {
+  @apply antialiased;
+}
+
+/* Custom prose styles for generated article */
+.prose {
+  @apply text-sm leading-relaxed;
+}
+
+.prose p {
+  @apply mb-2;
+}
+
+/* Enhanced article typography */
+.article-content h1 {
+  @apply text-3xl font-bold mb-6 text-center;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.article-content h2 {
+  @apply text-2xl font-bold mb-4 mt-8;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.article-content h3 {
+  @apply text-xl font-bold mb-3 mt-6;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.article-content h4 {
+  @apply text-lg font-bold mb-3 mt-5;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.article-content h5 {
+  @apply text-base font-medium mb-2 mt-3;
+  line-height: 1.5;
+}
+
+.article-content p {
+  @apply mb-4 text-base leading-7;
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+  word-spacing: 0.05em;
+}
+
+/* Dark mode text colors */
+.dark .article-content h1,
+.dark .article-content h2,
+.dark .article-content h3,
+.dark .article-content h4,
+.dark .article-content h5 {
+  @apply text-gray-100;
+}
+
+.dark .article-content p {
+  @apply text-gray-100;
+}
+
+/* Light mode text colors */
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5 {
+  @apply text-gray-900;
+}
+
+.article-content p {
+  @apply text-gray-900;
+}
+
+/* Special styling for references */
+.references-section {
+  @apply border-b-2 border-green-200 dark:border-green-700 pb-2;
+}
+
+.reference-entry {
+  @apply mb-3 text-sm leading-6 font-mono bg-gray-50 dark:bg-gray-700/30 p-3 rounded-lg border-l-4 border-green-300 dark:border-green-600;
+}
