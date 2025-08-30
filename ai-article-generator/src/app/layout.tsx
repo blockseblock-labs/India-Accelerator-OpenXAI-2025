@@ -23,7 +23,7 @@ export default function RootLayout({
         <div className="flex-1 flex flex-col">
           {/* Top bar */}
           <header className="h-16 flex items-center justify-between px-4 ">
-            <h1 className="font-semibold text-lg">AI Article Generator</h1>
+            <h1 className="font-semibold text-lg">ArtWeaver</h1>
             <ThemeToggle />
           </header>
 
