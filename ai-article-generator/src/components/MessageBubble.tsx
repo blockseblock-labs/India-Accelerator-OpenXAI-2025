@@ -24,64 +24,122 @@ export function MessageBubble({ article, createdAt }: Props) {
     return lines.map((line, index) => {
       const trimmedLine = line.trim();
       
-      // Detect different heading levels
-      if (trimmedLine.match(/^[A-Z][A-Z\s]+:$/)) {
-        // Main heading (e.g., "INTRODUCTION:", "CONCLUSION:")
+      // Function to convert markdown bold syntax to HTML
+      const convertMarkdownBold = (text: string) => {
+        return text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+      };
+      
+      // Article title detection (usually the first line with specific patterns)
+      if (index === 0 && (trimmedLine.match(/^[A-Z][A-Za-z\s,]+$/) || trimmedLine.length > 20)) {
+        const processedText = convertMarkdownBold(trimmedLine);
         return (
           <h1 
             key={index}
-            className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4 mt-6 first:mt-0"
+            className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-6 mt-0 text-center"
+            style={{
+              lineHeight: '1.2',
+              letterSpacing: '-0.03em',
+              textShadow: '0 1px 2px rgba(0,0,0,0.1)'
+            }}
+            dangerouslySetInnerHTML={{ __html: processedText }}
+          />
+        );
+      }
+      
+      // Main section headings (e.g., "INTRODUCTION:", "CONCLUSION:", "ABSTRACT:")
+      if (trimmedLine.match(/^[A-Z][A-Z\s]+:$/)) {
+        const processedText = convertMarkdownBold(trimmedLine);
+        return (
+          <h2 
+            key={index}
+            className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4 mt-8 first:mt-6 border-b-2 border-blue-200 dark:border-blue-700 pb-2"
             style={{
               lineHeight: '1.3',
               letterSpacing: '-0.02em'
             }}
-          >
-            {trimmedLine}
-          </h1>
+            dangerouslySetInnerHTML={{ __html: processedText }}
+          />
         );
-      } else if (trimmedLine.match(/^\d+\.\s+[A-Z][A-Za-z\s]+/)) {
-        // Numbered section heading (e.g., "1. Analysis", "2. Discussion")
-        return (
-          <h2 
-            key={index}
-            className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-3 mt-5"
-            style={{
-              lineHeight: '1.4',
-              letterSpacing: '-0.01em'
-            }}
-          >
-            {trimmedLine}
-          </h2>
-        );
-      } else if (trimmedLine.match(/^[A-Z][a-z\s]+:$/)) {
-        // Sub-heading (e.g., "Background:", "Methods:")
+      } 
+      
+      // Numbered section headings (e.g., "1. Analysis", "2. Discussion")
+      else if (trimmedLine.match(/^\d+\.\s+[A-Z][A-Za-z\s]+/)) {
+        const processedText = convertMarkdownBold(trimmedLine);
         return (
           <h3 
             key={index}
-            className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3 mt-4"
+            className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3 mt-6 text-blue-800 dark:text-blue-300"
             style={{
               lineHeight: '1.4',
               letterSpacing: '-0.01em'
             }}
-          >
-            {trimmedLine}
-          </h3>
+            dangerouslySetInnerHTML={{ __html: processedText }}
+          />
         );
-      } else if (trimmedLine.match(/^•\s+[A-Z]/) || trimmedLine.match(/^-\s+[A-Z]/)) {
-        // Bullet points with capital letters (likely sub-sections)
+      } 
+      
+      // Sub-headings (e.g., "Background:", "Methods:", "Results:")
+      else if (trimmedLine.match(/^[A-Z][a-z\s]+:$/)) {
+        const processedText = convertMarkdownBold(trimmedLine);
         return (
           <h4 
             key={index}
-            className="text-base font-medium text-gray-900 dark:text-gray-100 mb-2 mt-3"
+            className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-3 mt-5 text-gray-800 dark:text-gray-200"
+            style={{
+              lineHeight: '1.4',
+              letterSpacing: '-0.01em'
+            }}
+            dangerouslySetInnerHTML={{ __html: processedText }}
+          />
+        );
+      } 
+      
+      // Bullet points with capital letters (likely sub-sections)
+      else if (trimmedLine.match(/^•\s+[A-Z]/) || trimmedLine.match(/^-\s+[A-Z]/)) {
+        const processedText = convertMarkdownBold(trimmedLine);
+        return (
+          <h5 
+            key={index}
+            className="text-base font-medium text-gray-900 dark:text-gray-100 mb-2 mt-3 text-gray-700 dark:text-gray-300"
             style={{
               lineHeight: '1.5'
             }}
-          >
-            {trimmedLine}
-          </h4>
+            dangerouslySetInnerHTML={{ __html: processedText }}
+          />
         );
-      } else if (trimmedLine.length > 0) {
-        // Regular paragraph
+      } 
+      
+      // References section detection
+      else if (trimmedLine.match(/^References?:?$/i) || trimmedLine.match(/^Bibliography:?$/i)) {
+        const processedText = convertMarkdownBold(trimmedLine);
+        return (
+          <h2 
+            key={index}
+            className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4 mt-8 border-b-2 border-green-200 dark:border-green-700 pb-2"
+            style={{
+              lineHeight: '1.3',
+              letterSpacing: '-0.02em'
+            }}
+            dangerouslySetInnerHTML={{ __html: processedText }}
+          />
+        );
+      }
+      
+      // Reference entries (numbered or bulleted)
+      else if (trimmedLine.match(/^\d+\.\s+[A-Z]/) || trimmedLine.match(/^\[?\d+\]?\s+[A-Z]/)) {
+        const processedText = convertMarkdownBold(trimmedLine);
+        return (
+          <div 
+            key={index}
+            className="mb-3 text-sm leading-6 text-gray-700 dark:text-gray-300 font-mono bg-gray-50 dark:bg-gray-700/30 p-3 rounded-lg border-l-4 border-green-300 dark:border-green-600"
+            dangerouslySetInnerHTML={{ __html: processedText }}
+          />
+        );
+      }
+      
+      // Regular paragraph with better spacing
+      else if (trimmedLine.length > 0) {
+        const processedText = convertMarkdownBold(trimmedLine);
         return (
           <p 
             key={index}
@@ -91,13 +149,14 @@ export function MessageBubble({ article, createdAt }: Props) {
               letterSpacing: '0.01em',
               wordSpacing: '0.05em'
             }}
-          >
-            {trimmedLine}
-          </p>
+            dangerouslySetInnerHTML={{ __html: processedText }}
+          />
         );
-      } else {
-        // Empty line for spacing
-        return <div key={index} className="h-2"></div>;
+      } 
+      
+      // Empty line for spacing
+      else {
+        return <div key={index} className="h-3"></div>;
       }
     });
   };
@@ -105,7 +164,7 @@ export function MessageBubble({ article, createdAt }: Props) {
   return (
     <div className="max-w-4xl mx-auto bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700">
       <div className="prose prose-lg dark:prose-invert max-w-none">
-        <div className="text-gray-900 dark:text-gray-100 leading-relaxed">
+        <div className="article-content text-gray-900 dark:text-gray-100 leading-relaxed">
           {renderContent(article)}
         </div>
       </div>
