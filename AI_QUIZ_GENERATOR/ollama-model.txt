@@ -1,0 +1,56 @@
+# Ollama Model Setup for AI Quiz Generator
+
+## Required Model
+The AI Quiz Generator uses Ollama with the llama2 model for generating quiz questions and feedback.
+
+## Installation Steps
+
+1. **Install Ollama**
+   - Download from: https://ollama.ai
+   - Follow installation instructions for your OS
+
+2. **Pull the Model**
+   ```bash
+   ollama pull llama2
+   ```
+
+3. **Start Ollama Service**
+   ```bash
+   ollama serve
+   ```
+
+4. **Verify Installation**
+   ```bash
+   ollama list
+   ```
+
+## Alternative Models
+
+You can use other models by changing the model name in the API routes:
+
+- `llama2:7b` - Faster, smaller model
+- `llama2:13b` - Slower, higher quality
+- `mistral` - Alternative model
+- `codellama` - Great for programming topics
+
+## Model Configuration
+
+The app is configured to use these parameters:
+- Temperature: 0.7 (balanced creativity)
+- Top-p: 0.9 (focused responses)
+- Stream: false (complete responses)
+
+## Troubleshooting
+
+If you see fallback questions instead of AI-generated ones:
+1. Ensure Ollama is running: `ollama serve`
+2. Check if model is available: `ollama list`
+3. Test the model: `ollama run llama2 "Hello"`
+4. Verify API endpoint: http://localhost:11434/api/generate
+
+## Performance Tips
+
+- Use `llama2:7b` for faster responses
+- Use `llama2:13b` for higher quality questions
+- Ensure sufficient RAM (4GB+ recommended)
+- Use GPU acceleration if available
