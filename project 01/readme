@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmsmart AI - Climate Resilience Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --primary: #059669;
+            --primary-dark: #047857;
+            --secondary: #10b981;
+            --accent: #34d399;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+            min-height: 100vh;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+        }
+        
+        .dashboard-card {
+            transition: all 0.3s ease;
+            border: 1px solid #e5e7eb;
+            background: white;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .data-stream {
+            background: linear-gradient(90deg, #f8fafc, #f1f5f9);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .prediction-badge {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+        
+        .sensor-status {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+        
+        .status-active { background-color: #10b981; }
+        .status-warning { background-color: #f59e0b; }
+        .status-critical { background-color: #ef4444; }
+        
+        .weather-icon {
+            font-size: 3rem;
+            color: var(--primary);
+        }
+        
+        .map-container {
+            background: #f8fafc;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .risk-indicator {
+            width: 100%;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .risk-level {
+            height: 100%;
+            transition: width 0.5s ease;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        
+        .live-pulse {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="bg-emerald-600 text-white px-4 py-2 rounded-lg font-bold text-xl">
+                            <i class="fas fa-seedling mr-2"></i>Farmsmart AI
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#dashboard" class="text-emerald-600 font-medium">Dashboard</a>
+                        <a href="#weather" class="text-gray-600 hover:text-emerald-600 font-medium">Weather</a>
+                        <a href="#soil" class="text-gray-600 hover:text-emerald-600 font-medium">Soil Health</a>
+                        <a href="#predictions" class="text-gray-600 hover:text-emerald-600 font-medium">Predictions</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu" class="text-gray-600">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu-content" class="hidden fixed top-16 left-0 right-0 bg-white shadow-lg z-40">
+        <div class="px-4 py-4 space-y-4">
+            <a href="#dashboard" class="block text-emerald-600 font-medium">Dashboard</a>
+            <a href="#weather" class="block text-gray-600 hover:text-emerald-600 font-medium">Weather</a>
+            <a href="#soil" class="block text-gray-600 hover:text-emerald-600 font-medium">Soil Health</a>
+            <a href="#predictions" class="block text-gray-600 hover:text-emerald-600 font-medium">Predictions</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white pt-24 pb-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                    AI-Powered Climate Resilience
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 opacity-90">
+                    Unified intelligence for weather, soil, and IoT data to protect agriculture
+                </p>
+                <div class="flex justify-center gap-4 flex-wrap">
+                    <button class="bg-white text-emerald-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-50 transition flex items-center">
+                        <i class="fas fa-play-circle mr-2"></i>Live Demo
+                    </button>
+                    <button class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-emerald-600 transition">
+                        Request Access
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    Integrated Farm Intelligence Dashboard
+                </h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Real-time monitoring and predictive insights from multiple data sources
+                </p>
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+                <div class="dashboard-card p-6 rounded-xl text-center">
+                    <div class="text-3xl font-bold text-emerald-600 mb-2" id="weather-stations">12</div>
+                    <div class="text-gray-600">Active Weather Stations</div>
+                </div>
+                <div class="dashboard-card p-6 rounded-xl text-center">
+                    <div class="text-3xl font-bold text-emerald-600 mb-2" id="soil-sensors">47</div>
+                    <div class="text-gray-600">Soil Sensors Online</div>
+                </div>
+                <div class="dashboard-card p-6 rounded-xl text-center">
+                    <div class="text-3xl font-bold text-emerald-600 mb-2" id="satellite-scans">3</div>
+                    <div class="text-gray-600">Satellite Scans Today</div>
+                </div>
+                <div class="dashboard-card p-6 rounded-xl text-center">
+                    <div class="text-3xl font-bold text-emerald-600 mb-2" id="risk-level">Medium</div>
+                    <div class="text-gray-600">Current Risk Level</div>
+                </div>
+            </div>
+
+            <!-- Main Dashboard Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Weather Panel -->
+                <div class="lg:col-span-2">
+                    <div class="dashboard-card p-6 rounded-xl">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                            <i class="fas fa-cloud-sun weather-icon mr-3"></i>
+                            Hyper-local Weather Forecast
+                        </h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                            <div class="text-center p-4 bg-emerald-50 rounded-lg">
+                                <div class="text-2xl font-bold text-emerald-600">72°F</div>
+                                <div class="text-sm text-gray-600">Current</div>
+                            </div>
+                            <div class="text-center p-4 bg-blue-50 rounded-lg">
+                                <div class="text-2xl font-bold text-blue-600">1.2"</div>
+                                <div class="text-sm text-gray-600">Next 24h Rain</div>
+                            </div>
+                            <div class="text-center p-4 bg-orange-50 rounded-lg">
+                                <div class="text-2xl font-bold text-orange-600">15 mph</div>
+                                <div class="text-sm text-gray-600">Wind Speed</div>
+                            </div>
+                            <div class="text-center p-4 bg-purple-50 rounded-lg">
+                                <div class="text-2xl font-bold text-purple-600">65%</div>
+                                <div class="text-sm text-gray-600">Humidity</div>
+                            </div>
+                        </div>
+                        <canvas id="weatherChart" height="120"></canvas>
+                    </div>
+                </div>
+
+                <!-- Soil Health Panel -->
+                <div>
+                    <div class="dashboard-card p-6 rounded-xl">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                            <i class="fas fa-seedling text-emerald-600 mr-3"></i>
+                            Soil Health Monitoring
+                        </h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-600">Moisture Level</span>
+                                    <span class="font-semibold" id="soil-moisture">42%</span>
+                                </div>
+                                <div class="risk-indicator">
+                                    <div class="risk-level bg-emerald-500" style="width: 42%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-600">Nutrient Balance</span>
+                                    <span class="font-semibold" id="soil-nutrients">78%</span>
+                                </div>
+                                <div class="risk-indicator">
+                                    <div class="risk-level bg-emerald-500" style="width: 78%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-600">pH Level</span>
+                                    <span class="font-semibold" id="soil-ph">6.8</span>
+                                </div>
+                                <div class="risk-indicator">
+                                    <div class="risk-level bg-emerald-500" style="width: 85%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IoT Sensor Network -->
+                <div class="lg:col-span-3">
+                    <div class="dashboard-card p-6 rounded-xl">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                            <i class="fas fa-satellite text-emerald-600 mr-3"></i>
+                            Real-time IoT Sensor Network
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="data-stream p-4 rounded-lg">
+                                <h4 class="font-semibold mb-3">Weather Sensors</h4>
+                                <div class="space-y-2">
+                                    <div class="flex justify-between">
+                                        <span><span class="sensor-status status-active"></span>Station Alpha</span>
+                                        <span class="text-emerald-600">Online</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span><span class="sensor-status status-active"></span>Station Beta</span>
+                                        <span class="text-emerald-600">Online</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span><span class="sensor-status status-warning"></span>Station Gamma</span>
+                                        <span class="text-orange-600">Lagging</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="data-stream p-4 rounded-lg">
+                                <h4 class="font-semibold mb-3">Soil Sensors</h4>
+                                <div class="space-y-2">
+                                    <div class="flex justify-between">
+                                        <span><span class="sensor-status status-active"></span>North Field</span>
+                                        <span class="text-emerald-600">Online</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span><span class="sensor-status status-active"></span>South Field</span>
+                                        <span class="text-emerald-600">Online</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span><span class="sensor-status status-critical"></span>East Field</span>
+                                        <span class="text-red-600">Offline</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="data-stream p-4 rounded-lg">
+                                <h4 class="font-semibold mb-3">Satellite Feeds</h4>
+                                <div class="space-y-2">
+                                    <div class="flex justify-between">
+                                        <span><span class="sensor-status status-active"></span>Landsat-8</span>
+                                        <span class="text-emerald-600">Active</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span><span class="sensor-status status-active"></span>Sentinel-2</span>
+                                        <span class="text-emerald-600">Active</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span><span class="sensor-status status-warning"></span>MODIS</span>
+                                        <span class="text-orange-600">Scheduled</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Predictive Insights Section -->
+    <section id="predictions" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    AI-Powered Predictive Insights
+                </h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Proactive recommendations based on integrated data analysis
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="dashboard-card p-6 rounded-xl">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                        <i class="fas fa-brain text-emerald-600 mr-3"></i>
+                        Risk Assessment
+                    </h3>
+                    <div class="mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-600">Flood Risk</span>
+                            <span class="font-semibold text-orange-600">High</span>
+                        </div>
+                        <div class="risk-indicator mb-4">
+                            <div class="risk-level bg-orange-500" style="width: 75%"></div>
+                        </div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-600">Drought Risk</span>
+                            <span class="font-semibold text-emerald-600">Low</span>
+                        </div>
+                        <div class="risk-indicator mb-4">
+                            <div class="risk-level bg-emerald-500" style="width: 25%"></div>
+                        </div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-600">Soil Erosion</span>
+                            <span class="font-semibold text-yellow-600">Medium</span>
+                        </div>
+                        <div class="risk-indicator">
+                            <div class="risk-level bg-yellow-500" style="width: 50%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card p-6 rounded-xl">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                        <i class="fas fa-lightbulb text-emerald-600 mr-3"></i>
+                        Recommended Actions
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex items-start">
+                            <span class="prediction-badge text-white text-sm px-2 py-1 rounded mr-3">!</span>
+                            <span>Prepare for heavy rainfall expected in 48 hours</span>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="prediction-badge text-white text-sm px-2 py-1 rounded mr-3">!</span>
+                            <span>Schedule soil nutrient application for next week</span>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="prediction-badge text-white text-sm px-2 py-1 rounded mr-3">!</span>
+                            <span>Check irrigation systems in East Field (sensor offline)</span>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="prediction-badge text-white text-sm px-2 py-1 rounded mr-3">!</span>
+                            <span>Optimal planting window opens in 5 days</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Data Visualization -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    Live Data Integration
+                </h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Real-time fusion of weather, satellite, and sensor data
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="dashboard-card p-6 rounded-xl">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">
+                        <i class="fas fa-chart-line text-emerald-600 mr-3"></i>
+                        Data Correlation Analysis
+                    </h3>
+                    <canvas id="correlationChart" height="250"></canvas>
+                </div>
+
+                <div class="dashboard-card p-6 rounded-xl">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">
+                        <i class="fas fa-map-marked-alt text-emerald-600 mr-3"></i>
+                        Farm Health Map
+                    </h3>
+                    <div class="map-container h-64 relative">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/97054db2-8858-4286-8be7-927f2593966c.png" alt="Interactive farm map showing soil health, moisture levels, and sensor locations across different field sections" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-white p-2 rounded-lg shadow">
+                            <div class="flex items-center mb-2">
+                                <div class="w-4 h-4 bg-emerald-500 rounded mr-2"></div>
+                                <span class="text-sm">Good Health</span>
+                            </div>
+                            <div class="flex items-center mb-2">
+                                <div class="w-4 h-4 bg-yellow-500 rounded mr-2"></div>
+                                <span class="text-sm">Moderate</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-4 h-4 bg-red-500 rounded mr-2"></div>
+                                <span class="text-sm">Needs Attention</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="text-2xl font-bold mb-4 flex items-center justify-center">
+                    <i class="fas fa-seedling mr-2"></i>Farmsmart AI
+                </div>
+                <p class="text-gray-400 mb-8 max-w-2xl mx-auto">
+                    Transforming climate data into actionable intelligence for sustainable agriculture
+                </p>
+                <div class="flex justify-center space-x-6 mb-8">
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-github"></i></a>
+                </div>
+                <div class="flex justify-center space-x-6 mb-8 text-sm">
+                    <a href="#" class="text-gray-400 hover:text-white">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-white">Terms of Service</a>
+                    <a href="#" class="text-gray-400 hover:text-white">Contact Us</a>
+                </div>
+                <p class="text-gray-500 text-sm">
+                    © 2024 Farmsmart AI. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu-content');
+            menu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    document.getElementById('mobile-menu-content').classList.add('hidden');
+                }
+            });
+        });
+
+        // Initialize charts
+        function initializeCharts() {
+            // Weather Chart
+            const weatherCtx = document.getElementById('weatherChart').getContext('2d');
+            new Chart(weatherCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Now', '+6h', '+12h', '+18h', '+24h', '+30h', '+36h'],
+                    datasets: [{
+                        label: 'Temperature (°F)',
+                        data: [72, 68, 65, 70, 75, 72, 68],
+                        borderColor: '#059669',
+                        backgroundColor: 'rgba(5, 150, 105, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }, {
+                        label: 'Rainfall (in)',
+                        data: [0, 0.2, 0.8, 0.3, 0.1, 0, 0],
+                        borderColor: '#3b82f6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        }
+                    }
+                }
+            });
+
+            // Correlation Chart
+            const correlationCtx = document.getElementById('correlationChart').getContext('2d');
+            new Chart(correlationCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Soil Moisture', 'Temperature', 'Rainfall', 'Nutrients', 'pH Level'],
+                    datasets: [{
+                        label: 'Correlation with Yield',
+                        data: [0.85, 0.62, 0.78, 0.91, 0.67],
+                        backgroundColor: [
+                            'rgba(5, 150, 105, 0.8)',
+                            'rgba(59, 130, 246, 0.8)',
+                            'rgba(249, 115, 22, 0.8)',
+                            'rgba(139, 92, 246, 0.8)',
+                            'rgba(236, 72, 153, 0.8)'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        title: {
+                            display: true,
+                            text: 'Data Correlation with Crop Yield'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 1.0
+                        }
+                    }
+                }
+            });
+        }
+
+        // Simulate live data updates
+        function simulateLiveData() {
+            // Update sensor counts with random variations
+            setInterval(() => {
+                const weatherStations = document.getElementById('weather-stations');
+                const soilSensors = document.getElementById('soil-sensors');
+                const satelliteScans = document.getElementById('satellite-scans');
+                
+                weatherStations.textContent = Math.floor(12 + Math.random() * 2);
+                soilSensors.textContent = Math.floor(47 + Math.random() * 3);
+                satelliteScans.textContent = Math.floor(3 + Math.random() * 2);
+                
+                // Update soil metrics with small variations
+                document.getElementById('soil-moisture').textContent = 
+                    Math.floor(40 + Math.random() * 5) + '%';
+                document.getElementById('soil-nutrients').textContent = 
+                    Math.floor(75 + Math.random() * 6) + '%';
+                document.getElementById('soil-ph').textContent = 
+                    (6.5 + Math.random() * 0.5).toFixed(1);
+                
+            }, 5000);
+        }
+
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCharts();
+            simulateLiveData();
+            
+            // Add live pulse animation to key elements
+            const liveElements = document.querySelectorAll('#weather-stations, #soil-sensors, #satellite-scans');
+            liveElements.forEach(el => {
+                el.classList.add('live-pulse');
+            });
+        });
+    </script>
+</body>
+</html>
