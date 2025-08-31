@@ -1,0 +1,7 @@
+{
+  "name": "AI Note Smith",
+  "description": "An intelligent web application that transforms documents or pasted text into concise, structured notes using the power of Gemini. Select from various note-taking styles like summaries, bullet points, or Q&A formats to suit your needs.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
