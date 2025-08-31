@@ -1,0 +1,18 @@
+# Windows
+Thumbs.db
+Desktop.ini
+
+# VS Code
+.vscode/
+
+# Node / Python / temporary files
+node_modules/
+__pycache__/
+*.log
+*.tmp
+*.bak
+*.swp
+
+# OneDrive temp files
+*.lnk
+
