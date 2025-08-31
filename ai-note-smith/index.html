@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-g" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Note Smith</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+      }
+    </script>
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 8px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background-color: rgba(156, 163, 175, 0.5); /* gray-400 with 50% opacity */
+        border-radius: 20px;
+        border: 3px solid transparent;
+        background-clip: content-box;
+      }
+      .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+        background-color: rgba(100, 116, 139, 0.5); /* slate-500 with 50% opacity */
+      }
+
+      /* --- Base Note Renderer Styles --- */
+      .note-renderer { line-height: 1.7; }
+      .note-renderer h1 { font-size: 2em; font-weight: 700; margin-bottom: 1.5rem; margin-top: 0; }
+      .note-renderer h2 { font-size: 1.6em; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; }
+      .note-renderer h3 { font-size: 1.3em; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.75rem; }
+      .note-renderer p { margin-bottom: 1rem; }
+      .note-renderer ul { padding-left: 1.75rem; margin-bottom: 1rem; list-style-type: disc; }
+      .note-renderer li { margin-bottom: 0.5rem; padding-left: 0.5rem; }
+      .note-renderer blockquote { margin: 1.5rem 0; padding: 1rem 1.5rem; border-left-width: 4px; border-radius: 0.25rem; }
+      .note-renderer .note-span-bold { font-weight: 700; }
+      .note-renderer .note-span-highlight { padding: 0.2em 0.4em; border-radius: 0.3em; }
+
+      /* --- Professional Theme --- */
+      .note-theme-professional { font-family: 'Inter', sans-serif; color: #334155; }
+      .note-theme-professional h1 { color: #172554; border-bottom: 2px solid #dbeafe; padding-bottom: 0.5rem; }
+      .note-theme-professional h2 { color: #1e3a8a; }
+      .note-theme-professional h3 { color: #1e40af; }
+      .note-theme-professional blockquote { background-color: #f1f5f9; border-color: #2563eb; color: #334155;}
+      .note-theme-professional .note-span-keyword { color: #0f766e; font-weight: 600; }
+      .note-theme-professional .note-span-highlight { background-color: #e0f2fe; color: #075985; }
+      
+      .dark .note-theme-professional { color: #d1d5db; }
+      .dark .note-theme-professional h1 { color: #93c5fd; border-bottom-color: #1e3a8a; }
+      .dark .note-theme-professional h2 { color: #60a5fa; }
+      .dark .note-theme-professional h3 { color: #3b82f6; }
+      .dark .note-theme-professional blockquote { background-color: #1e293b; border-color: #3b82f6; color: #e5e7eb; }
+      .dark .note-theme-professional .note-span-keyword { color: #2dd4bf; }
+      .dark .note-theme-professional .note-span-highlight { background-color: #0c4a6e; color: #e0f2fe; }
+
+      /* --- Academic Theme --- */
+      .note-theme-academic { font-family: 'Lora', serif; color: #374151; }
+      .note-theme-academic p:not(:first-child) { text-indent: 1.5rem; }
+      .note-theme-academic h1, .note-theme-academic h2, .note-theme-academic h3 { padding-bottom: 0.35em; border-bottom: 1px solid #d1d5db; }
+      .note-theme-academic h1 { color: #111827; }
+      .note-theme-academic h2 { color: #374151; }
+      .note-theme-academic h3 { color: #4b5563; }
+      .note-theme-academic blockquote { font-style: italic; background-color: #f9fafb; border-color: #9ca3af; color: #4b5563; }
+      .note-theme-academic .note-span-keyword { color: #991b1b; font-weight: 700; }
+      .note-theme-academic .note-span-highlight { background-color: #fef9c3; color: #92400e; }
+      
+      .dark .note-theme-academic { color: #d1d5db; }
+      .dark .note-theme-academic h1, .dark .note-theme-academic h2, .dark .note-theme-academic h3 { border-bottom-color: #4b5563; }
+      .dark .note-theme-academic h1 { color: #f9fafb; }
+      .dark .note-theme-academic h2 { color: #e5e7eb; }
+      .dark .note-theme-academic h3 { color: #d1d5db; }
+      .dark .note-theme-academic blockquote { background-color: #1f2937; border-color: #6b7280; color: #d1d5db; }
+      .dark .note-theme-academic .note-span-keyword { color: #fca5a5; }
+      .dark .note-theme-academic .note-span-highlight { background-color: #451a03; color: #fef3c7; }
+
+      /* --- Developer Theme --- */
+      .note-theme-developer { font-family: 'Roboto Mono', monospace; line-height: 1.7; color: #1f2937; }
+      .note-theme-developer ul { list-style-type: none; padding-left: 0; }
+      .note-theme-developer li { position: relative; padding-left: 1.75rem; }
+      .note-theme-developer li::before { content: '>'; position: absolute; left: 0; color: #0284c7; font-weight: 700; }
+      .note-theme-developer h1 { color: #2563eb; }
+      .note-theme-developer h2 { color: #16a34a; }
+      .note-theme-developer h3 { color: #be123c; }
+      .note-theme-developer blockquote { background-color: #f3f4f6; border-color: #9ca3af; color: #1f2937; padding: 1rem; border-left-width: 4px; font-family: 'Roboto Mono', monospace;}
+      .note-theme-developer .note-span-keyword { color: #c2410c; font-weight: 600; }
+      .note-theme-developer .note-span-highlight { background-color: rgba(59, 130, 246, 0.15); color: #1e3a8a; }
+
+      .dark .note-theme-developer { color: #e5e7eb; }
+      .dark .note-theme-developer li::before { color: #38bdf8; }
+      .dark .note-theme-developer h1 { color: #60a5fa; }
+      .dark .note-theme-developer h2 { color: #4ade80; }
+      .dark .note-theme-developer h3 { color: #fb7185; }
+      .dark .note-theme-developer blockquote { background-color: #111827; border-color: #4b5563; color: #d1d5db; }
+      .dark .note-theme-developer .note-span-keyword { color: #fb923c; }
+      .dark .note-theme-developer .note-span-highlight { background-color: rgba(96, 165, 250, 0.2); color: #dbeafe; }
+      
+      /* --- Creative Theme --- */
+      .note-theme-creative { font-family: 'Poppins', sans-serif; color: #4c1d95; }
+      .note-theme-creative h1, .note-theme-creative h2, .note-theme-creative h3 { position: relative; padding-left: 1.25rem; }
+      .note-theme-creative h1::before, .note-theme-creative h2::before, .note-theme-creative h3::before { content: ''; position: absolute; left: 0; top: 0.1em; bottom: 0.1em; width: 5px; border-radius: 3px; }
+      .note-theme-creative h1::before { background-color: #8b5cf6; }
+      .note-theme-creative h2::before { background-color: #ec4899; }
+      .note-theme-creative h3::before { background-color: #22d3ee; }
+      .note-theme-creative h1 { color: #7c3aed; }
+      .note-theme-creative h2 { color: #db2777; }
+      .note-theme-creative h3 { color: #0e7490; }
+      .note-theme-creative blockquote { background: linear-gradient(135deg, #f5f3ff, #fdf2f8); border-color: #a78bfa; border-left-width: 5px; }
+      .note-theme-creative .note-span-keyword { color: #c026d3; font-weight: 600; }
+      .note-theme-creative .note-span-highlight { background-color: #f5d0fe; color: #86198f; }
+
+      .dark .note-theme-creative { color: #ddd6fe; }
+      .dark .note-theme-creative h1::before { background-color: #a78bfa; }
+      .dark .note-theme-creative h2::before { background-color: #f472b6; }
+      .dark .note-theme-creative h3::before { background-color: #67e8f9; }
+      .dark .note-theme-creative h1 { color: #c4b5fd; }
+      .dark .note-theme-creative h2 { color: #f9a8d4; }
+      .dark .note-theme-creative h3 { color: #a5f3fc; }
+      .dark .note-theme-creative blockquote { background: linear-gradient(135deg, #1e1b4b, #4a044e); border-color: #8b5cf6; }
+      .dark .note-theme-creative .note-span-keyword { color: #e879f9; }
+      .dark .note-theme-creative .note-span-highlight { background-color: #581c87; color: #fae8ff; }
+
+      /* --- Explanatory Theme --- */
+      .note-theme-explanatory { font-family: 'Lora', serif; color: #1f2937; }
+      .note-theme-explanatory h1, .note-theme-explanatory h2, .note-theme-explanatory h3 { padding-bottom: 0.35em; border-bottom: 1px solid #d1d5db; }
+      .note-theme-explanatory h1 { color: #065f46; }
+      .note-theme-explanatory h2 { color: #047857; }
+      .note-theme-explanatory h3 { color: #059669; }
+      .note-theme-explanatory blockquote { font-style: italic; background-color: #f0fdf4; border-color: #10b981; color: #064e3b; }
+      .note-theme-explanatory .note-span-keyword { color: #4338ca; font-weight: 600; font-style: italic; }
+      .note-theme-explanatory .note-span-highlight { background-color: #d1fae5; color: #064e3b; border-radius: 0.2em; padding: 0.1em 0.3em; }
+      
+      .dark .note-theme-explanatory { color: #d1d5db; }
+      .dark .note-theme-explanatory h1, .dark .note-theme-explanatory h2, .dark .note-theme-explanatory h3 { border-bottom-color: #065f46; }
+      .dark .note-theme-explanatory h1 { color: #6ee7b7; }
+      .dark .note-theme-explanatory h2 { color: #34d399; }
+      .dark .note-theme-explanatory h3 { color: #10b981; }
+      .dark .note-theme-explanatory blockquote { background-color: #064e3b; border-color: #34d399; color: #d1d5db; }
+      .dark .note-theme-explanatory .note-span-keyword { color: #a5b4fc; }
+      .dark .note-theme-explanatory .note-span-highlight { background-color: #047857; color: #d1fae5; }
+
+
+      /* --- Cartoon Theme (Static) --- */
+      .note-theme-cartoon { 
+        font-family: 'Jost', sans-serif;
+        background-color: #ffffff;
+        background-image: radial-gradient(circle at 1px 1px, rgba(0,0,0,0.15) 1px, transparent 0);
+        background-size: 1.25rem 1.25rem;
+        border: 3px solid #111;
+        padding: 2rem;
+        border-radius: 0; /* Sharp corners */
+        box-shadow: 10px 10px 0px #111;
+        color: #111;
+        transition: all 0.2s ease-in-out;
+      }
+      .note-theme-cartoon h1 { 
+        font-size: 2.8em; 
+        font-weight: 900;
+        text-transform: uppercase;
+        border-bottom: 3px solid #111;
+        padding-bottom: 0.5rem;
+        letter-spacing: 0.1em;
+        margin-top: 0;
+      }
+      .note-theme-cartoon h2 { 
+        font-size: 2em; 
+        font-weight: 700;
+        border-bottom: 2px solid #111;
+        padding-bottom: 0.25rem;
+      }
+      .note-theme-cartoon h3 {
+        font-size: 1.5em;
+        font-weight: 700;
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 6px;
+        text-decoration-style: wavy;
+      }
+      .note-theme-cartoon p { font-size: 1.1em; }
+      .note-theme-cartoon ul { list-style-type: '→ '; padding-left: 1.5rem; }
+      .note-theme-cartoon li { padding-left: 0.75rem; }
+      .note-theme-cartoon blockquote {
+        border: 2px dashed #111;
+        background-color: transparent;
+        padding: 1rem 1.5rem;
+        font-style: italic;
+        border-radius: 0;
+        margin-left: 0;
+        margin-right: 0;
+      }
+      .note-theme-cartoon .note-span-keyword {
+        font-weight: 700;
+        background-color: #111;
+        color: #fff;
+        padding: 0.1em 0.3em;
+      }
+      .note-theme-cartoon .note-span-highlight {
+        background-color: #ffff00;
+        color: #111;
+        padding: 0.1em 0;
+      }
+      .note-theme-cartoon .note-span-bold { font-weight: 900; }
+
+      /* --- Q&A Interactive Styles --- */
+      .qa-block {
+        margin: 1.5rem 0;
+        padding: 1.5rem;
+        border-radius: 0.75rem;
+        background-color: #f8fafc; /* slate-50 */
+      }
+      .dark .qa-block {
+        background-color: #0f172a; /* slate-900 */
+      }
+      .note-renderer h4.qa-question {
+        font-size: 1.1em;
+        font-weight: 600;
+        margin-top: 0;
+        margin-bottom: 1rem;
+        line-height: 1.5;
+      }
+      /* Style for highlighted spans inside questions, matching user screenshot */
+      .qa-question .note-span-highlight {
+        background-color: #0891b2; /* cyan-600 */
+        color: #f0f9ff; /* sky-50 */
+        padding: 0.1em 0.6em;
+        border-radius: 0.375rem; /* rounded-md */
+        font-weight: 500;
+      }
+      .show-answer-btn {
+        display: inline-block;
+        background-color: #2563eb; /* blue-600 */
+        color: white;
+        padding: 0.6rem 1.25rem;
+        border-radius: 0.5rem;
+        font-weight: 500;
+        cursor: pointer;
+        border: none;
+        transition: all 0.2s;
+        margin-top: 0.5rem;
+        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      }
+      .show-answer-btn:hover {
+        background-color: #1d4ed8; /* blue-700 */
+        box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        transform: translateY(-2px);
+      }
+      .qa-answer-container {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.4s ease-out;
+      }
+      .qa-answer-container.revealed {
+        grid-template-rows: 1fr;
+      }
+      .qa-answer-content {
+        overflow: hidden;
+      }
+      .qa-answer-container.revealed .qa-answer-content {
+        padding-top: 1rem;
+        margin-top: 1rem;
+        border-top: 1px solid #e2e8f0; /* slate-200 */
+      }
+      .dark .qa-answer-container.revealed .qa-answer-content {
+        border-top-color: #334155; /* slate-700 */
+      }
+      .mcq-options {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .mcq-option {
+        display: flex;
+        align-items: center;
+        text-align: left;
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid #cbd5e1; /* slate-300 */
+        border-radius: 0.5rem;
+        background-color: #fff;
+        cursor: pointer;
+        transition: all 0.2s ease-in-out;
+        font-family: 'Inter', sans-serif;
+        font-size: 1rem;
+      }
+      .dark .mcq-option {
+        background-color: #1e293b; /* slate-800 */
+        border-color: #475569; /* slate-600 */
+        color: #f1f5f9; /* slate-100 */
+      }
+      .mcq-option:not(:disabled):hover {
+        border-color: #3b82f6; /* blue-500 */
+        box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+      }
+      .mcq-option-letter {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.75rem;
+        height: 1.75rem;
+        margin-right: 0.75rem;
+        font-weight: 600;
+        border-radius: 50%;
+        border: 2px solid #e2e8f0; /* slate-200 */
+        color: #64748b; /* slate-500 */
+        flex-shrink: 0;
+        transition: all 0.2s ease-in-out;
+      }
+      .dark .mcq-option-letter {
+        border-color: #475569; /* slate-600 */
+        color: #cbd5e1; /* slate-300 */
+      }
+      .mcq-option.correct {
+        background-color: #ecfdf5; /* green-50 */
+        border-color: #22c55e; /* green-500 */
+        color: #15803d; /* green-800 */
+        animation: correctAnswerPulse 0.5s ease;
+      }
+      .dark .mcq-option.correct {
+        background-color: #14532d;
+        border-color: #4ade80; /* green-400 */
+        color: #f0fdf4; /* green-50 */
+      }
+      .mcq-option.correct .mcq-option-letter {
+        background-color: #22c55e;
+        color: white;
+        border-color: #22c55e;
+      }
+      .dark .mcq-option.correct .mcq-option-letter {
+        background-color: #4ade80;
+        color: #14532d;
+      }
+      .mcq-option.incorrect {
+        background-color: #fef2f2; /* red-50 */
+        border-color: #ef4444; /* red-500 */
+        color: #b91c1c; /* red-800 */
+        animation: incorrectAnswerShake 0.5s ease;
+      }
+      .dark .mcq-option.incorrect {
+        background-color: #b91c1c; /* red-700 */
+        border-color: #f87171; /* red-400 */
+        color: #fecaca; /* red-200 */
+      }
+      .mcq-option.incorrect .mcq-option-letter {
+        background-color: #ef4444;
+        color: white;
+        border-color: #ef4444;
+      }
+      .dark .mcq-option.incorrect .mcq-option-letter {
+        background-color: #f87171;
+        color: #7f1d1d;
+      }
+      .mcq-option:disabled {
+        cursor: not-allowed;
+        opacity: 0.9;
+      }
+      @keyframes correctAnswerPulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.02); }
+        100% { transform: scale(1); }
+      }
+      @keyframes incorrectAnswerShake {
+        0%, 100% { transform: translateX(0); }
+        20%, 60% { transform: translateX(-5px); }
+        40%, 80% { transform: translateX(5px); }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.16.0",
+    "pdfjs-dist": "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.5.136/build/pdf.min.mjs",
+    "react-markdown": "https://cdn.jsdelivr.net/npm/react-markdown@9.0.1/+esm",
+    "remark-gfm": "https://cdn.jsdelivr.net/npm/remark-gfm@4.0.0/+esm"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-white dark:bg-slate-950 transition-colors duration-300">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
