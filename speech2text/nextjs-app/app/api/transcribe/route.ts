@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
     // Call OpenAI STT model
     const transcription = await client.audio.transcriptions.create({
       file: new Blob([buffer]), // use the buffer as a Blob
-      model: "gpt-4o-mini-transcribe", // or "whisper-1"
+      model: "gpt-4o-mini-transcribe", 
       response_format: "json",
     })
 
