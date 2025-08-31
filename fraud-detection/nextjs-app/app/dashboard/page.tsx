@@ -1,9 +1,10 @@
+// app/dashboard/page.tsx
 "use client";
 
 import { useEffect, useState } from "react";
 import FraudTrendChart from "@/components/FraudTrendChart";
-import MerchantRiskChart from "@/components/MerchantRiskChart";
 import AlertsPanel from "@/components/AlertsPanel";
+
 
 export default function DashboardPage() {
   const [timeframe, setTimeframe] = useState<"1h" | "6h" | "24h">("24h");
@@ -34,12 +35,7 @@ export default function DashboardPage() {
             <FraudTrendChart timeframe={timeframe} />
           </div>
 
-          <div className="mt-6">
-            <h3 className="font-semibold text-[var(--neon-blue)] mb-3">Merchant Risk (detailed)</h3>
-            <div className="h-[260px]">
-              <MerchantRiskChart />
-            </div>
-          </div>
+        
         </div>
 
         <div className="glass p-6">
@@ -49,7 +45,6 @@ export default function DashboardPage() {
           </div>
         </div>
       </div>
-
-    </div>
-  );
-}
+      </div>
+      )
+  }

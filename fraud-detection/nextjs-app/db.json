@@ -178,5 +178,95 @@
     "status": "Normal",
     "reason": "No reason provided",
     "timestamp": 1756478965588
+  },
+  {
+    "id": "TXN86286",
+    "amount": 6565,
+    "merchant": "Luxury Cars",
+    "location": "CA",
+    "status": "Normal",
+    "reason": "Transaction appears to be legitimate based on available information.",
+    "timestamp": 1756623300412
+  },
+  {
+    "id": "TXN49097",
+    "amount": 749,
+    "merchant": "Walmart",
+    "location": "NJ",
+    "status": "Normal",
+    "reason": "Transaction amount and merchant are consistent with typical Walmart transactions in NJ.",
+    "timestamp": 1756623305587
+  },
+  {
+    "id": "TXN99854",
+    "amount": 1556,
+    "merchant": "Walmart",
+    "location": "NY",
+    "status": "Normal",
+    "reason": "Transaction details match expected patterns and values.",
+    "timestamp": 1756623410295
+  },
+  {
+    "id": "TXN25718",
+    "amount": 1022,
+    "merchant": "BestBuy",
+    "location": "TX",
+    "status": "Normal",
+    "reason": "Transaction amount and merchant details are consistent with normal transactions.",
+    "timestamp": 1756623638293
+  },
+  {
+    "id": "TXN57323",
+    "amount": 1267,
+    "merchant": "Starbucks",
+    "location": "CA",
+    "status": "Normal",
+    "reason": "Transaction amount and merchant information match expected values",
+    "timestamp": 1756624828672
+  },
+  {
+    "id": "TXN34146",
+    "amount": 509,
+    "merchant": "Amazon",
+    "location": "NY",
+    "status": "Normal",
+    "reason": "No reason provided",
+    "timestamp": 1756626822711
+  },
+  {
+    "id": "TXN11849",
+    "amount": 48,
+    "merchant": "Amazon",
+    "location": "NJ",
+    "status": "Normal",
+    "reason": "The transaction appears to be legitimate based on available information.",
+    "timestamp": 1756626833017
+  },
+  {
+    "id": "TXN61509",
+    "amount": 893,
+    "merchant": "BestBuy",
+    "location": "NY",
+    "status": "Fraud",
+    "reason": "Amount and merchant combination is suspicious",
+    "timestamp": 1756626893072
+  },
+  {
+    "id": "TXN66432",
+    "amount": 6394,
+    "merchant": "CryptoX",
+    "location": "TX",
+    "status": "Normal",
+    "reason": "No reason provided",
+    "timestamp": 1756626899985
+  },
+  {
+    "id": "TXN87493",
+    "amount": 2756,
+    "merchant": "BestBuy",
+    "location": "WA",
+    "status": "Normal",
+    "reason": "Transaction amount and merchant details appear legitimate.",
+    "timestamp": 1756626918160
   }
 ]

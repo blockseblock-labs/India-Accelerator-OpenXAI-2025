@@ -1,55 +1,37 @@
-// components/AlertsPanel.tsx
+// components/FraudTrendChart.tsx
 "use client";
 import { useEffect, useState } from "react";
+import { LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContainer } from "recharts";
 
-type Txn = {
-  id: string;
-  merchant: string;
-  amount: number;
-  location: string;
-  status: "Fraud" | "Normal";
-  reason?: string;
-  timestamp: number;
-};
+type Point = { bucket: string; fraud: number; normal: number };
 
-export default function AlertsPanel({ compact = false }: { compact?: boolean }) {
-  const [alerts, setAlerts] = useState<Txn[]>([]);
-
-  async function load() {
-    try {
-      const res = await fetch("/api/transactions", { cache: "no-store" });
-      const data: Txn[] = await res.json();
-      setAlerts(data.filter(t => t.status === "Fraud").slice(0, 20));
-    } catch (e) {
-      // ignore
-    }
-  }
+export default function FraudTrendChart({ timeframe = "24h" }: { timeframe?: string }) {
+  const [data, setData] = useState<Point[]>([]);
 
   useEffect(() => {
+    let mounted = true;
+    async function load() {
+      try {
+        const res = await fetch("/api/analytics", { cache: "no-store" });
+        const d: Point[] = await res.json();
+        if (mounted) setData(d);
+      } catch (e) {}
+    }
     load();
-    const t = setInterval(load, 3000);
-    return () => clearInterval(t);
-  }, []);
-
-  if (alerts.length === 0) {
-    return <div className="text-sm opacity-70">{compact ? "No recent alerts." : "No fraud alerts in the recent sample."}</div>;
-  }
+    const t = setInterval(load, 5000);
+    return () => { mounted = false; clearInterval(t); };
+  }, [timeframe]);
 
   return (
-    <div className={compact ? "space-y-2" : "space-y-3"}>
-      {alerts.map(a => (
-        <div key={a.id} className="p-3 rounded hover:bg-white/3 flex items-start gap-3">
-          <div className="w-2 h-8 rounded bg-red-500/80" />
-          <div className="flex-1">
-            <div className="flex items-center justify-between">
-              <div className="font-medium">{a.merchant} <span className="text-xs opacity-60">· {a.location}</span></div>
-              <div className="text-xs text-red-300 font-semibold">{new Date(a.timestamp).toLocaleTimeString()}</div>
-            </div>
-            <div className="text-sm opacity-80 mt-1">{a.reason ?? "Flagged by model"}</div>
-            <div className="text-xs opacity-60 mt-1">Amount: ${a.amount}</div>
-          </div>
-        </div>
-      ))}
-    </div>
+    <ResponsiveContainer width="100%" height="100%">
+      <LineChart data={data}>
+        <CartesianGrid strokeDasharray="3 3" stroke="#111" />
+        <XAxis dataKey="bucket" stroke="#aaa" />
+        <YAxis stroke="#aaa" />
+        <Tooltip />
+        <Line type="monotone" dataKey="fraud" stroke="#ff00ff" strokeWidth={2} />
+        <Line type="monotone" dataKey="normal" stroke="#00f7ff" strokeWidth={2} />
+      </LineChart>
+    </ResponsiveContainer>
   );
 }
