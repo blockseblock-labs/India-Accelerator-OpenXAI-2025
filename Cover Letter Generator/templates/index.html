@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Cover Letter Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 4px solid #3498db;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans flex items-center justify-center min-h-screen">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-5xl bg-white rounded-2xl shadow-2xl my-8">
+        
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800">AI Cover Letter Generator</h1>
+            <p class="text-gray-600 mt-2">Upload your resume, paste a job description, and get a personalized cover letter in seconds.</p>
+        </header>
+
+        <main>
+            <!-- Input Section -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <!-- Resume Upload -->
+                <div>
+                    <label for="resume-upload" class="block text-lg font-semibold text-gray-700 mb-2">1. Upload Your Resume (PDF)</label>
+                    <input type="file" id="resume-upload" accept=".pdf" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 transition-colors duration-200"/>
+                    <p id="file-status" class="text-sm text-gray-500 mt-2 h-4"></p>
+                </div>
+                <!-- Job Description Text Area -->
+                <div>
+                    <label for="job-description" class="block text-lg font-semibold text-gray-700 mb-2">2. Paste Job Description</label>
+                    <textarea id="job-description" rows="7" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-shadow duration-200" placeholder="Paste the full job description here..."></textarea>
+                </div>
+            </div>
+
+            <!-- Generate Button -->
+            <div class="text-center my-8">
+                <button id="generate-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200">
+                    Generate Cover Letter
+                </button>
+            </div>
+
+            <!-- Output Section -->
+            <div id="output-section" class="hidden">
+                <div class="flex justify-between items-center mb-2">
+                    <h2 class="text-2xl font-bold text-gray-800">Your Generated Cover Letter</h2>
+                    <button id="download-btn" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-full transition-colors duration-200">
+                        Download (.txt)
+                    </button>
+                </div>
+                <div id="output-text" class="w-full p-4 border bg-gray-50 border-gray-300 rounded-lg h-96 overflow-y-auto whitespace-pre-wrap"></div>
+            </div>
+            
+            <div id="status-container" class="text-center my-4 min-h-[40px]"></div>
+
+        </main>
+    </div>
+
+    <script>
+        // --- DOM Element References ---
+        const resumeUpload = document.getElementById('resume-upload');
+        const fileStatus = document.getElementById('file-status');
+        const jobDescription = document.getElementById('job-description');
+        const generateBtn = document.getElementById('generate-btn');
+        const outputSection = document.getElementById('output-section');
+        const outputText = document.getElementById('output-text');
+        const downloadBtn = document.getElementById('download-btn');
+        const statusContainer = document.getElementById('status-container');
+
+        // --- Event Listeners ---
+        resumeUpload.addEventListener('change', handleFileSelect);
+        generateBtn.addEventListener('click', handleGenerateClick);
+        downloadBtn.addEventListener('click', handleDownloadClick);
+        
+        function handleFileSelect(event) {
+            if (event.target.files.length > 0) {
+                fileStatus.textContent = `File selected: ${event.target.files[0].name}`;
+                fileStatus.classList.add('text-green-600');
+            } else {
+                fileStatus.textContent = '';
+            }
+        }
+
+        async function handleGenerateClick() {
+            const resumeFile = resumeUpload.files[0];
+            const jdText = jobDescription.value.trim();
+
+            if (!resumeFile || !jdText) {
+                displayMessage("Please upload a resume and paste a job description.", "error");
+                return;
+            }
+
+            setLoadingState(true);
+            outputSection.classList.add('hidden');
+
+            const formData = new FormData();
+            formData.append('resume', resumeFile);
+            formData.append('jobDescription', jdText);
+
+            try {
+                const coverLetter = await callBackendApi(formData);
+                outputText.textContent = coverLetter;
+                outputSection.classList.remove('hidden');
+            } catch (error) {
+                console.error('Generation Error:', error);
+                displayMessage(`An error occurred: ${error.message}`, 'error');
+            } finally {
+                setLoadingState(false);
+            }
+        }
+
+        function handleDownloadClick() {
+            const letterText = outputText.textContent;
+            const blob = new Blob([letterText], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'cover_letter.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        /**
+         * Sends the file and text to our Python Flask backend.
+         * @param {FormData} formData - The form data containing the resume and job description.
+         * @returns {Promise<string>} A promise that resolves with the AI's response.
+         */
+        async function callBackendApi(formData) {
+            try {
+                // This URL now points to our own Python server's endpoint
+                const response = await fetch('/generate', {
+                    method: 'POST',
+                    body: formData // The browser will automatically set the correct headers for FormData
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    // Display the specific error message from the server
+                    throw new Error(data.error || `Server responded with status ${response.status}`);
+                }
+                
+                return data.cover_letter;
+            } catch (error) {
+                console.error("Backend API Error:", error);
+                throw new Error(error.message || "Could not connect to the backend server.");
+            }
+        }
+
+        function setLoadingState(isLoading) {
+            if (isLoading) {
+                generateBtn.disabled = true;
+                generateBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                statusContainer.innerHTML = `<div class="flex items-center justify-center gap-4"><div class="loader"></div><p class="text-lg text-blue-600">Generating... This may take a moment.</p></div>`;
+            } else {
+                generateBtn.disabled = false;
+                generateBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                statusContainer.innerHTML = '';
+            }
+        }
+        
+        function displayMessage(message, type = 'info') {
+            const colorClass = type === 'error' ? 'text-red-600' : 'text-gray-600';
+            statusContainer.innerHTML = `<p class="text-lg ${colorClass}">${message}</p>`;
+        }
+    </script>
+</body>
+</html>
