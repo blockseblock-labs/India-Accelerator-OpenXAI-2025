@@ -63,9 +63,8 @@ export default function PromptPage() {
                 throw new Error(err?.error || "Failed to generate image.");
             }
 
-            // Assuming the API returns a blob (image)
-            const blob = await res.blob();
-            const imgUrl = URL.createObjectURL(blob);
+            const json = await res.json()
+            const imgUrl = json.image ?? ""; 
             setResultImage(imgUrl);
         } catch (err: any) {
             setError(err.message || "Something went wrong.");

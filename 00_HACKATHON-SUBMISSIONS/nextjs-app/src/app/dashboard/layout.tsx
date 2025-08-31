@@ -1,6 +1,6 @@
 import { Sheet, SheetContent, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { UserButton } from "@clerk/nextjs"
-import { Menu, Sparkle } from "lucide-react"
+import { Home, Menu, Sparkle } from "lucide-react"
 import Link from "next/link"
 import React from "react"
 
@@ -18,6 +18,10 @@ export default function DashboardLayout({ children }: {
                         <SheetTitle>Reaver</SheetTitle>
 
                     </SheetHeader>
+                    <Link href={"/dashboard"} className="flex flex-row w-full gap-x-2 justify-center items-center">
+                        <Home />
+                        <h1 className="text-center">Dashboard</h1>
+                    </Link>
                     <Link href={"/dashboard/prompt"} className="flex flex-row w-full gap-x-2 justify-center items-center">
                         <Sparkle />
                         <h1 className="text-center">Generate</h1>
