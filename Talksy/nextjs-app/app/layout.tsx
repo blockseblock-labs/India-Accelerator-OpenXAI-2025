@@ -1,22 +1,33 @@
-import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
-import './globals.css'
+import "./globals.css";
+import { Inter, JetBrains_Mono } from "next/font/google";
 
-const inter = Inter({ subsets: ['latin'] })
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-sans",
+  weight: ["400", "700"],
+});
 
-export const metadata: Metadata = {
-  title: 'TextStream Template',
-  description: 'A template for building text streaming applications',
-}
+const jetBrains = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-mono",
+  weight: ["400"],
+});
+
+export const metadata = {
+  title: "Multilingual Chatbot",
+  description: "A simple chatbot using Next.js and Tailwind CSS",
+};
 
 export default function RootLayout({
   children,
 }: {
-  children: React.ReactNode
+  children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>{children}</body>
+    <html lang="en" className={`${inter.variable} ${jetBrains.variable}`}>
+      <body>{children}</body>
     </html>
-  )
-} 
+  );
+}
