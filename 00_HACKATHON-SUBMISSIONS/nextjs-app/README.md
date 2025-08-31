@@ -1,33 +1,57 @@
-# OpenxAI Global AI Accelerator Example Submission
+# OpenxAI Global AI Accelerator Submission
 
 ## Overview
+- Workspace: `./00_HACKATHON-SUBMISSIONS/nextjs-app`
 
-Add your Next.js / Python + Ollama AI model application here!
+### Screenshot
 
-## Submission Requirements
-
-Make sure to include the following details in your README:
-
-### Folder Structure
-- **Folder creation**: Please increment the index number as prefix (e.g., `0001`, `0002`, `0003`) and include the project name
-- Example: `0001_My-Awesome-Project/`
+![Landing Page](./screenshots/landing-page.png)
+![Landing Page](./screenshots/dashboard.png)
 
 ### Project Information
-- **Name** (and Team Name)
-- **Project Name**
-- **Project Description**
-- **Track** specification
+- **Aditya Gupta** (Individual)
+- **Reaver**
+- **AI Powered photo editor and generator (made in 1 day)**
 
-## Getting Started
+### Tech Used
+I. Next.js  
+II. React  
+III. Bun.js  
+IV. TypeScript  
+V. CSS  
+VI. Tailwind CSS.
+VII. Fal.ai (for inference)  
+VIII. Vercel 
+IX. Gemini API 
+X. Hugging Face  
+XI. Ollama  
+XII. shadcn/ui  
 
-1. Create a new folder with the appropriate naming convention
-2. Add your application code
-3. Update this README with your project details
-4. Submit your project!
+## How to run 
 
+### Local Development
+(Setup the environment variables. [firebase, huggingface-token, neon-pg, clerk])
+#### Install dependencies
+
+```bash
+cd ./00_HACKATHON-SUBMISSIONS/nextjs-app
+bun install
+bun run dev
+```
+
+#### Get started with database migrations
+
+```bash
+bunx --bun drizzle-kit generate 
+bunx --bun drizzle-kit push
+```
+
+#### You're all set 
+
+```bash
+bun run dev
+```
 ## Happy Hacking! 🚀
 
----
 
-*This is an example submission template for the OpenxAI Global AI Accelerator.*
 
