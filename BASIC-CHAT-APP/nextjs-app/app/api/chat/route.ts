@@ -1,21 +1,34 @@
-import { NextRequest, NextResponse } from "next/server";
-import ollama from "ollama";
+import { NextResponse } from "next/server";
 
-const model = "llama3";
-
-export async function POST(request: NextRequest) {
+export async function POST(req: Request) {
   try {
+    const { message } = await req.json();
 
-    const data = await request.json();
-    const response = await ollama.chat({
-      model,
-      messages: [{ role: "user", content: data.message }],
+    if (!message) {
+      return NextResponse.json({ reply: "No message provided." }, { status: 400 });
+    }
+
+    // Call local Ollama llama3 model
+    const r = await fetch("http://localhost:11434/api/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "llama3",
+        prompt: message,
+        stream: false
+      }),
     });
-    return NextResponse.json({ message: response.message.content });
-  } catch (error: any) {
-    return NextResponse.json(
-      { error: error.message ?? JSON.stringify(error) },
-      { status: 500 }
-    );
+
+    if (!r.ok) {
+      const t = await r.text();
+      console.error("Ollama error:", r.status, t);
+      return NextResponse.json({ reply: `Ollama error (${r.status}).` }, { status: 500 });
+    }
+
+    const data = await r.json();
+    return NextResponse.json({ reply: data.response });
+  } catch (e) {
+    console.error("API route crash:", e);
+    return NextResponse.json({ reply: "Server crashed." }, { status: 500 });
   }
 }
