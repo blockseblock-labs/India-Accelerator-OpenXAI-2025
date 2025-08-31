@@ -1,12 +1,12 @@
 'use client'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 interface Flashcard {
   front: string
   back: string
 }
 
-export default function Flashcards() {
+export default function Flashcards({ setLocked }: { setLocked: (val: boolean) => void }) {
   const [notes, setNotes] = useState('')
   const [flashcards, setFlashcards] = useState<Flashcard[]>([])
   const [currentCard, setCurrentCard] = useState(0)
@@ -35,6 +35,13 @@ export default function Flashcards() {
 
   const progress =
     flashcards.length > 0 ? ((currentCard + 1) / flashcards.length) * 100 : 0
+
+  // 🔒 Lock sidebar while flashcards are active
+  useEffect(() => {
+    const active = flashcards.length > 0
+    setLocked(active)
+    return () => setLocked(false)
+  }, [flashcards.length, setLocked])
 
   return (
     <div className="flex flex-col items-center justify-center w-full h-full p-8">

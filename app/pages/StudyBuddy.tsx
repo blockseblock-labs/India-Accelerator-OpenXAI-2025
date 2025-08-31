@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from 'react'
 import ReactMarkdown from 'react-markdown'
 
-export default function StudyBuddy() {
+export default function StudyBuddy({ setLocked }: { setLocked: (val: boolean) => void }) {
   const [question, setQuestion] = useState('')
   const [chatHistory, setChatHistory] = useState<{ question: string; answer: string | null }[]>([])
   const [loading, setLoading] = useState(false)
@@ -12,7 +12,12 @@ export default function StudyBuddy() {
 
   const chatEndRef = useRef<HTMLDivElement | null>(null)
 
-  // Ask StudyBuddy
+  // 🔒 Lock when session starts
+  useEffect(() => {
+    setLocked(started)
+    return () => setLocked(false)
+  }, [started, setLocked])
+
   const askStudyBuddy = async (regen = false) => {
     if (!regen && !question.trim()) return
     if (!started) setStarted(true)
@@ -20,13 +25,11 @@ export default function StudyBuddy() {
     const currentQuestion = regen ? lastQuestion : question.trim()
     if (!currentQuestion) return
 
-    // Push user message immediately (with null answer for now)
     if (!regen) {
       setChatHistory((prev) => [...prev, { question: currentQuestion, answer: null }])
       setLastQuestion(currentQuestion)
       setQuestion('')
     } else {
-      // if regenerating, replace last bot answer with null
       setChatHistory((prev) => {
         const updated = [...prev]
         const lastIndex = updated.length - 1
@@ -42,7 +45,7 @@ export default function StudyBuddy() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           question: currentQuestion,
-          history: chatHistory.filter((c) => c.answer !== null) // only keep finished turns
+          history: chatHistory.filter((c) => c.answer !== null)
         })
       })
 
@@ -61,25 +64,42 @@ export default function StudyBuddy() {
     setLoading(false)
   }
 
-  // Auto-scroll
   useEffect(() => {
     if (loading) return
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [chatHistory, loading])
 
+  const exitChat = () => {
+    setChatHistory([])
+    setStarted(false)
+    setLastQuestion(null)
+    setQuestion('')
+    setLocked(false)
+  }
+
   return (
     <div className="flex flex-col h-[85vh] w-full rounded-lg overflow-hidden bg-[#1e1f22] border border-gray-700">
       {/* Header */}
       <div className="bg-[#2b2d31] border-b border-gray-700 text-white p-4 font-semibold text-lg flex justify-between items-center">
-        Study Buddy 🤖
-        {lastQuestion && !loading && (
-          <button
-            onClick={() => askStudyBuddy(true)}
-            className="text-sm bg-[#404249] px-3 py-1 rounded hover:bg-[#50535a] transition"
-          >
-            🔄 Regenerate
-          </button>
-        )}
+        <span>Study Buddy 🤖</span>
+        <div className="flex space-x-2">
+          {lastQuestion && !loading && (
+            <button
+              onClick={() => askStudyBuddy(true)}
+              className="text-sm bg-[#404249] px-3 py-1 rounded hover:bg-[#50535a] transition"
+            >
+              🔄 Regenerate
+            </button>
+          )}
+          {started && (
+            <button
+              onClick={exitChat}
+              className="text-sm bg-red-500 px-3 py-1 rounded hover:bg-red-600 transition"
+            >
+              🚪 Exit
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Chat Area */}
@@ -112,13 +132,12 @@ export default function StudyBuddy() {
                 </div>
               </div>
             ))}
-
             <div ref={chatEndRef} />
           </>
         )}
       </div>
 
-      {/* Input Bar */}
+      {/* Input Bar → always visible */}
       <div className="p-4 bg-[#2b2d31] border-t border-gray-700 flex space-x-2">
         <input
           type="text"

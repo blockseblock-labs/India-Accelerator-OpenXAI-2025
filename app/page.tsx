@@ -5,7 +5,6 @@ import Flashcards from './pages/Flashcard'
 import Quiz from './pages/Quiz'
 import StudyBuddy from './pages/StudyBuddy'
 import Pomodoro from './pages/Pomodoro'
-import Match from './pages/Match'
 import { FaClone, FaQuestionCircle, FaRobot, FaClock, FaLink } from 'react-icons/fa'
 
 export default function LearnAI() {
@@ -16,8 +15,7 @@ export default function LearnAI() {
     { id: 'flashcards', desc: 'Make Flashcards', icon: <FaClone /> },
     { id: 'quiz', desc: 'Create Quiz', icon: <FaQuestionCircle /> },
     { id: 'study-buddy', desc: 'Ask Questions', icon: <FaRobot /> },
-    { id: 'pomodoro', desc: 'Pomodoro Timer', icon: <FaClock /> },
-    { id: 'match', desc: 'Match the Following', icon: <FaLink /> }
+    { id: 'pomodoro', desc: 'Pomodoro Timer', icon: <FaClock /> }
   ]
 
   return (
@@ -60,7 +58,6 @@ export default function LearnAI() {
           {activeTab === 'quiz' && <Quiz setLocked={setLocked} />}
           {activeTab === 'study-buddy' && <StudyBuddy setLocked={setLocked} />}
           {activeTab === 'pomodoro' && <Pomodoro setLocked={setLocked} />}
-          {activeTab === 'match' && <Match setLocked={setLocked} />}
         </div>
       </div>
     </div>
