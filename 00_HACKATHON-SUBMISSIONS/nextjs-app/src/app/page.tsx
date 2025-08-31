@@ -1,14 +1,22 @@
 'use client';
 
-import { createUser } from "@/db/queries";
 import { SignInButton, useUser } from "@clerk/nextjs";
 import Link from "next/link";
 
 export default function Home() {
-  const { isSignedIn, user } = useUser();
+  const { isSignedIn } = useUser();
 
   if(isSignedIn) {
-    createUser({ email: user.primaryEmailAddress?.emailAddress ?? "example@gmail.com", id: user.id, name: user.fullName ?? "username"})
+    try {
+      fetch("/api/user", {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    } catch (e) { 
+      console.log(e);
+    }
   }
 
   return (
@@ -32,12 +40,11 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-2xl fade-in">
             <h1 className="font-serif text-white text-4xl lg:text-6xl font-normal tracking-tight mb-8">
-              <em>Silence</em>
+              <em>Imagine</em>
             </h1>
 
             <p className="font-sans text-gray-200 text-lg lg:text-xl font-light leading-relaxed mb-12 max-w-xl">
-              Discover tranquility through mindful meditation and embrace the profound stillness that exists between
-              thoughts and breath.
+              what happen's when AI gets decentralized, built on top of openxai's infrastructure.
             </p>
             {isSignedIn ?
               <button className="bg-white text-gray-900 font-sans font-medium px-6 py-3 rounded-lg text-base hover:bg-gray-100 hover:scale-105 hover:shadow-lg transition-all duration-300">

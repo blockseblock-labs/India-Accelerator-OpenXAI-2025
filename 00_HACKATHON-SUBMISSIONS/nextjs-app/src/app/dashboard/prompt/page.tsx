@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Loader } from "lucide-react";
 import Image from "next/image";
 import { UserButton } from "@clerk/nextjs";
+import { PixelatedCanvas } from "@/components/ui/pixelated-canvas";
 
 
 
@@ -64,7 +65,7 @@ export default function PromptPage() {
             }
 
             const json = await res.json()
-            const imgUrl = json.image ?? ""; 
+            const imgUrl = json.image ?? "";
             setResultImage(imgUrl);
         } catch (err: any) {
             setError(err.message || "Something went wrong.");
@@ -75,7 +76,7 @@ export default function PromptPage() {
 
     return (
         <div className="max-w-md mx-auto mt-10 p-6 border rounded-lg shadow bg-background">
-            <UserButton/>
+            <UserButton />
             <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
                     <Label htmlFor="prompt">Prompt</Label>
