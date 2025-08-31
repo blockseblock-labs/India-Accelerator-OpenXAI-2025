@@ -1,0 +1,1 @@
+llama3 # Model used for Quote of the Day Generator
