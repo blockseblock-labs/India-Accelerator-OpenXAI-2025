@@ -1,0 +1,163 @@
+import os
+from dotenv import load_dotenv 
+import getpass
+from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_core.messages import HumanMessage, SystemMessage
+import langchain
+
+load_dotenv()
+
+# Accessing the Google API key and OpenAI API key from environment
+api_key = os.getenv('GOOGLE_API_KEY')  # Get Google API key from environment
+
+
+
+
+langchain.verbose = False
+langchain.debug = False
+langchain.llm_cache = False
+
+sender = {
+    "name": "John",
+    "email": "johndoe@gmail.com",
+    "job": "Software Engineer",
+    "company": "Google"   
+}
+
+user = {
+    "name": "Jane",
+    "email": "Jane231@gmail.com",
+    "job": "Data Scientist",
+    "company": "Google"
+}
+
+topic = "problem with company account"
+messages = [
+    SystemMessage(content="You have to act like an email generator and generate a complete email as I am very busy to type."),
+    HumanMessage(content=f"Write an email from {sender['name']} to {user['name']} about {topic} in {sender['company']}, where the job role of the sender is {sender['job']} and the job role of the receiver is {user['job']}."),
+]
+
+#Initialize the model and get the result
+#model = ChatGoogleGenerativeAI(model="gemini-1.5-flash")
+#result = model.invoke(messages)
+
+# Print the result
+print(result.content)
+
+def emailgenrator():
+   a=input('sender')
+   b=input('user')
+
+pass
+   
+if __name__=="__main__":
+
+    list=[128,135,160,189,187]
+    n=len(list)
+    for i in range(n-1):
+     print(list[i],list[i+1]) 
+     
+from inspect import signature
+
+def generation_email(email_list):
+    n = len(email_list)
+    email_data = {}
+
+    for i in range(n - 1):
+        a = email_list[i]
+        b = email_list[i + 1]
+        content = f"Dear {b}, I hope this email finds you well. I am writing to discuss the pending issue and would appreciate your prompt response. Best regards,"
+        email_data[f"email_{i+1}"] = {
+            "sender": a,
+            "receiver": b,
+            "content": content
+        }
+
+    return email_data
+
+if __name__ == "__main__":
+    email_list = [
+        "cat@gmail.com",
+        "dog@gmail.com",
+        "monkey@gmail.com",
+        "elephant@gmail.com",
+        "whale@gmail.com"
+    ]
+    
+    email_data = generation_email(email_list)
+
+    for key, value in email_data.items():
+        print(f"{key}: {value}\n")
+"""import os
+from dotenv import load_dotenv
+from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_core.messages import HumanMessage, SystemMessage
+import langchain
+
+# Load environment variables
+load_dotenv()
+
+# Accessing the Google API key from environment variables
+api_key = os.getenv('GOOGLE_API_KEY')
+
+# LangChain settings
+langchain.verbose = False
+langchain.debug = False
+langchain.llm_cache = False
+
+# Hospital sender details
+sender = {
+    "name": "City Hospital",
+    "email": "admin@cityhospital.com",
+    "role": "Hospital Admin",
+}
+
+# Supplier receiver details
+receiver = {
+    "name": "Health Supplies Inc.",
+    "email": "support@healthsupplies.com",
+    "role": "Supplier Manager",
+}
+
+# Report topic
+topic = "Counterfeit Medicine Report"
+
+# Example mismatched data (for demonstration purposes)
+mismatched_data = [
+    {"Medicine Name": "PainRelief 500", "Batch Number": "A1234", "Issue": "Expiry date mismatch"},
+    {"Medicine Name": "ColdCure Plus", "Batch Number": "B5678", "Issue": "Barcode not recognized"},
+]
+
+# Format mismatched data into a readable string
+mismatched_data_str = "\n".join([ 
+    f"- Medicine: {item['Medicine Name']}, Batch: {item['Batch Number']}, Issue: {item['Issue']}" 
+    for item in mismatched_data
+])
+
+# Messages to generate the report
+messages = [
+    SystemMessage(content="Act like a professional report generator for a hospital-supplier communication."),
+    HumanMessage(content=(
+        f"Generate a detailed report from {sender['name']} to {receiver['name']} on the topic '{topic}'.\n"
+        f"The sender's role is {sender['role']}, and the receiver's role is {receiver['role']}.\n"
+        f"Include the following details of mismatched medicines:\n{mismatched_data_str}"
+    )),
+]
+
+# Initialize the model with the API key and the appropriate model
+model = ChatGoogleGenerativeAI(model="gemini-1.5-flash", api_key=api_key)
+
+# Generate the report content using the model
+result = model.invoke(messages)
+
+# Print the generated report
+print(result)
+
+# Function to generate a report interactively
+def generate_report():
+    sender_name = input("Enter hospital name: ")
+    receiver_name = input("Enter supplier name: ")
+    print("Generating report...")
+    # Additional logic for dynamic data collection and report generation
+    print(result)
+"""
