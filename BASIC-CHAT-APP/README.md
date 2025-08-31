@@ -1,13 +1,50 @@
-## Nextjs Ollama Template
+## AI Email Summary App
 
-Template to make a Nextjs + Ollama app that runs on OpenxAI (and any other NixOS infrastructure).
+An AI-powered email summarization tool built with Next.js and OpenAI API that helps you quickly extract key points and action items from email content.
 
-## Modification Steps
+## Features
 
-1. Replace all instances of "nextjs-ollama-template" with the name of your project. This should be unique, as no apps with the same name can be run on a single Xnode.
-2. Pick your ollama model from https://ollama.com/library and enter it's identifier in [ollama-model.txt](./ollama-model.txt).
-3. Build your Nextjs app
-4. Once your app is ready for deployment and runs using `nix run`, push to GitHub and copy your GitHub url (e.g. https://github.com/Openmesh-Network/nextjs-ollama-template).
+- **AI-Powered Summarization**: Uses OpenAI's GPT models to generate intelligent email summaries
+- **Clean Interface**: Simple, user-friendly interface for pasting email content and viewing summaries
+- **Key Points Extraction**: Automatically identifies important information, action items, and decisions
+- **Responsive Design**: Works seamlessly across desktop and mobile devices
+
+## Setup Instructions
+
+1. **Clone and Install Dependencies**:
+   ```bash
+   cd BASIC-CHAT-APP/nextjs-app
+   npm install
+   ```
+
+2. **Configure OpenAI API**:
+   - Copy `.env.example` to `.env.local`
+   - Add your OpenAI API key:
+     ```
+     OPENAI_API_KEY=your_openai_api_key_here
+     ```
+   - Get your API key from: https://platform.openai.com/api-keys
+
+3. **Run the Application**:
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Usage
+
+1. Paste your email content into the large text area
+2. Click "Summarize Email" to generate an AI summary
+3. Review the key points, action items, and important details
+4. Use "Clear" to reset and process another email
+
+## How It Works
+
+The application uses OpenAI's GPT-3.5-turbo model to analyze email content and provide:
+- **Key Points**: Main topics and important information
+- **Action Items**: Tasks or follow-ups required
+- **Context**: Important background information
+- **Structured Format**: Well-organized summary with bullet points
 
 ## Commands (in root folder)
 
