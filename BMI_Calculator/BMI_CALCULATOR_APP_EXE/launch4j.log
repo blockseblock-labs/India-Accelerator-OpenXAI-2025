@@ -1,13 +1,13 @@
 
 
 Version:	3.50
-CmdLine:	C:\Users\tewar\IdeaProjects\BMI_Calculator_Installer\BMI_Calculator.exe --l4j-debug
+CmdLine:	C:\Users\tewar\Music\BMI_Calculator_App\BMI_Calculator.exe --l4j-debug
 JNI:		No
 WOW64:		Yes
-Working dir:	C:\Users\tewar\IdeaProjects\BMI_Calculator_Installer\.
+Working dir:	C:\Users\tewar\Music\BMI_Calculator_App\.
 Requires JDK:	No
 Requires 64-Bit: No
-Java min ver:	1.011.000
+Java min ver:	1.011.000_000
 Java max ver:	
 Substitute:	JAVA_HOME = 
 Substitute:	PATH = C:\Program Files\Microsoft\jdk-11.0.26.4-hotspot\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\dotnet\;C:\Program Files\Git\cmd;C:\Users\tewar\AppData\Local\Microsoft\WindowsApps;C:\Users\tewar\.dotnet\tools;;C:\Program Files\JetBrains\IntelliJ IDEA Community Edition 2024.3.5\bin;;C:\Program Files\Microsoft\jdk-11.0.26.4-hotspot\bin
@@ -15,6 +15,6 @@ JRE paths:	;C:\Program Files\Microsoft\jdk-11.0.26.4-hotspot\bin;C:\Program File
 Check launcher:	C:\Program Files\Microsoft\jdk-11.0.26.4-hotspot\bin\javaw.exe (OK)
 Version string: 1.011.000_026 / 64-Bit (OK)
 Launcher:	C:\Program Files\Microsoft\jdk-11.0.26.4-hotspot\bin\javaw.exe
-Launcher args:	-jar "C:\Users\tewar\IdeaProjects\BMI_Calculator_Installer\BMI_Calculator.exe"
-Args length:	78/32768 chars
+Launcher args:	-jar "C:\Users\tewar\Music\BMI_Calculator_App\BMI_Calculator.exe"
+Args length:	65/32768 chars
 Exit code:	0

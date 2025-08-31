@@ -80,8 +80,14 @@ public class chatBotFrame extends JFrame {
         inputField.setText("");
 
         // Load latest BMI record for context
+        // Load latest BMI record for context
         List<BMI_Calculator.Record> records = BMI_Calculator.Store.loadRecords(username);
-        BMI_Calculator.Record latest = records.isEmpty() ? null : records.get(records.size() - 1);
+
+        BMI_Calculator.Record latest = null;
+        if (!records.isEmpty()) {
+            records.sort((a, b) -> b.date.compareTo(a.date)); // newest first
+            latest = records.get(0); // pick most recent by date
+        }
 
         // Prepare personalized context if available
         String context = "";

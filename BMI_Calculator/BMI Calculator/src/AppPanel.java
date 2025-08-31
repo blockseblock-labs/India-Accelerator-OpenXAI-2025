@@ -150,6 +150,7 @@ class AppPanel extends JPanel {
 
     // Called when user logs in, sets username and loads table
     void setUser(String username) {
+        dateSpinner.setValue(new Date()); // reset date to today
         this.username = username;
         reloadTable();
     }
@@ -236,13 +237,16 @@ class AppPanel extends JPanel {
             trendLabel.setText("Trend (3 months): —");
             return;
         }
-        double first = last3.get(0).bmi;
-        double last = last3.get(last3.size() - 1).bmi;
+
+        double first = last3.get(last3.size() - 1).bmi; // oldest
+        double last = last3.get(0).bmi;                 // newest
+
         String direction = last > first ? "increased" : (last < first ? "decreased" : "no change");
-        String fromCat = last3.get(0).category;
-        String toCat = last3.get(last3.size() - 1).category;
+        String fromCat = last3.get(last3.size() - 1).category;
+        String toCat = last3.get(0).category;
         String catChange = fromCat.equals(toCat) ? "(same category)" : ("(changed: " + fromCat + " → " + toCat + ")");
         trendLabel.setText(String.format(Locale.US, "Trend (3 months): BMI %s by %.2f %s",
                 direction, Math.abs(last - first), catChange));
     }
+
 }
