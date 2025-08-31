@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  # Frontend React application
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    environment:
+      - VITE_API_URL=http://localhost:${API_PORT:-8000}
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - api
+    networks:
+      - study-notes-network
+
+  # Backend FastAPI application
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "${API_PORT:-8000}:8000"
+    environment:
+      - MAX_PAGES=${MAX_PAGES:-400}
+      - CHUNK_SIZE=${CHUNK_SIZE:-1000}
+      - CHUNK_OVERLAP=${CHUNK_OVERLAP:-150}
+      - DEBUG=${DEBUG:-true}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    volumes:
+      - ./backend:/app
+      - ./uploads:/app/uploads
+    networks:
+      - study-notes-network
+
+  # Optional: Ollama service for local LLM processing
+  # Uncomment the following service to enable Ollama integration
+  # Make sure to install Ollama locally or use the official image
+  # ollama:
+  #   image: ollama/ollama:latest
+  #   ports:
+  #     - "11434:11434"
+  #   environment:
+  #     - OLLAMA_HOST=0.0.0.0
+  #   volumes:
+  #     - ollama_data:/root/.ollama
+  #   networks:
+  #     - study-notes-network
+  #   # Uncomment to pull a specific model on startup
+  #   # command: sh -c "ollama pull llama2 && ollama serve"
+
+networks:
+  study-notes-network:
+    driver: bridge
+
+volumes:
+  # Uncomment when enabling Ollama service
+  # ollama_data:
