@@ -1,39 +1,36 @@
-# 📚 LearnAI Template
+# 📚 Studious AI
 
-A Next.js template for building educational AI applications! This template provides three powerful learning tools: Flashcard Maker, Quiz Generator, and Ask-Me Study Buddy.
+Studious AI is a Next.js project designed to build AI-powered educational applications. It combines three interactive learning tools — Flashcard Maker, Quiz Generator, and Ask-Me Study Buddy — into a single, easy-to-use platform for students and self-learners.
 
-## Features
+
+## ✨ Features
 
 ### 🃏 Flashcard Maker
-- **Smart Flashcards**: Paste your notes and AI creates interactive flashcards
-- **Review Mode**: Flip cards to test your knowledge
-- **Bulk Creation**: Generate multiple flashcards from large text blocks
+- **AI-Powered Flashcards**: Convert your notes into interactive flashcards automatically
+- **Review Mode**: Flip cards and test your memory with instant hints
+- **Bulk Creation**: Generate multiple flashcards from large text blocks in one click
 
-### 📝 Quiz Maker  
-- **Auto Quiz Generation**: Paste text and get a complete quiz
-- **Multiple Choice**: AI generates questions with multiple choice answers
-- **Instant Feedback**: Get immediate results and explanations
+### 📝 Quiz Generator
+- **Smart Quiz Creation**: Paste text and get AI-generated quizzes instantly
+- **Multiple Choice & Explanations**: Each question includes answers and AI-provided explanations
+- **Instant Feedback**: Track your learning and see results immediately
 
 ### 🤖 Ask-Me Study Buddy
-- **AI Study Partner**: Ask any question and get helpful explanations
-- **Interactive Learning**: Follow-up questions and clarifications
-- **Subject Agnostic**: Works for any topic or subject
+- **AI Study Partner**: Ask questions and receive clear, contextual answers
+- **Interactive Learning**: Follow up for deeper understanding or clarifications
+- **Subject Agnostic**: Works across any topic or subject for flexible study
+
 
 ## 🚀 Getting Started
 
 ### Installation
 
-1. Navigate to the nextjs-app directory:
-```bash
-cd nextjs-app
-```
-
-2. Install dependencies:
+1. Install dependencies:
 ```bash
 npm install
 ```
 
-3. Run the development server:
+2. Run the development server:
 ```bash
 npm run dev
 ```
@@ -43,7 +40,6 @@ npm run dev
 ## 📁 Project Structure
 
 ```
-nextjs-app/
 ├── app/
 │   ├── api/
 │   │   ├── flashcards/
@@ -59,50 +55,57 @@ nextjs-app/
 └── tsconfig.json                 # TypeScript configuration
 ```
 
-## 🎯 How to Use
+## 🎯 How to Use 
 
-### Flashcard Maker
-1. Click on the "Flashcard Maker" tab
-2. Paste your study notes in the text area
-3. Click "Generate Flashcards" 
-4. Review and flip through your generated flashcards
+### Flashcards 
+1. Go to the Flashcards tab
+2. Paste your notes
+3. Click **Generate Flashcards**
+4. Flip and study your flashcards
 
-### Quiz Maker
-1. Select the "Quiz Maker" tab
-2. Paste the text you want to be quizzed on
-3. Click "Create Quiz"
-4. Answer the multiple choice questions and get instant feedback
+### Quiz 
+1. Open the Quiz tab
+2. Paste your text or notes
+3. Click **Create Quiz**
+4. Answer questions and check your score
 
-### Study Buddy
-1. Go to the "Study Buddy" tab
-2. Type any question you have about your subject
-3. Get detailed explanations and ask follow-up questions
+### Study Buddy 
+1. Navigate to Study Buddy
+2. Ask your question
+3. Get AI-powered explanations
+
+### Pomodoro 
+1. Open the Pomodoro tab
+2. Start a session to begin focus time
+3. Take structured breaks
+
+---
 
 ## 🤖 AI Model
 
-This template uses Ollama with the `llama3.2:1b` model for all AI operations. Make sure you have Ollama installed and the model downloaded:
+Studious AI uses **Ollama** with the `llama3.2:1b` model.
+Make sure Ollama is installed and the model is available:
+bash ollama pull llama3.2:1b
+---
 
-```bash
-ollama pull llama3.2:1b
-```
+## 🛠 Dependencies 
+* Next.js 14 (React framework)
+* TypeScript (type safety)
+* Tailwind CSS (styling)
+* Ollama (local AI integration)
+---
 
-## 🎨 Customization
+## 📖 Use Cases
 
-- Modify the UI in `app/page.tsx`
-- Adjust AI prompts in the API routes
-- Customize styling in `app/globals.css`
-- Add more features by creating new API endpoints
+- **Students**: Transform notes into structured study materials
+- **Teachers**: Generate quizzes and educational content for class
+- **Self-learners**: Get AI guidance and explanations on any topic
+- **Exam Preparation**: Practice efficiently with quizzes and study exercises
 
-## 🛠 Dependencies
+## 🔮 Future Improvements
 
-- **Next.js 14**: React framework
-- **TypeScript**: Type safety
-- **Tailwind CSS**: Styling
-- **Ollama**: Local AI model integration
-
-## 📖 Educational Use Cases
-
-- **Students**: Create study materials from lecture notes
-- **Teachers**: Generate quizzes and learning aids
-- **Self-learners**: Get AI tutoring on any topic
-- **Exam Prep**: Practice with generated questions and flashcards 
+- **Progress Tracking**: Monitor study sessions and learning milestones
+- **Automatic Summarization**: Condense notes into key points
+- **Goal Setting & Reminders**: Set study goals and get notifications
+- **Focus Mode**: Study with background music and distraction-free interface
+- **Daily Mini-Challenges**: Short exercises to reinforce learning consistently
