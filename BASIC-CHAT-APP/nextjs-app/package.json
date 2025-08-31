@@ -1,5 +1,5 @@
 {
-  "name": "nextjs-ollama-template",
+  "name": "ai-email-summary",
   "version": "1.0.0",
   "scripts": {
     "dev": "next dev",
@@ -12,7 +12,8 @@
   },
   "dependencies": {
     "next": "^15.3.5",
-    "ollama": "^0.5.16"
+    "ollama": "^0.5.16",
+    "openai": "^5.16.0"
   },
   "devDependencies": {
     "@types/node": "^24.0.12",
