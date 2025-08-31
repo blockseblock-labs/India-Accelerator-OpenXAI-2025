@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI MCQ Generator</title>
+  <link href='https://fonts.googleapis.com/css?family=Montserrat' rel='stylesheet'>
+  <script
+  src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.6.2/dist/dotlottie-wc.js"
+  type="module"
+></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Landing Page -->
+  <div id="landing" class="card active">
+    <div class="logo-container">
+      <dotlottie-wc
+  src="https://lottie.host/c6f5cc61-fe3b-40b7-a46e-2e2391599d02/A2K7LTymP4.lottie"
+  style="width: 100px;height: 100px"
+  speed="1"
+  autoplay
+  loop
+></dotlottie-wc>
+      <div class="title-container">
+  <h1 class="main-title">QuizBee</h1>
+  <h3 class="secondary-title">(MCQ Generator)</h3>
+</div>
+    </div>
+    <h2>Upload Notes</h2>
+    <label for="fileInput">Upload Text File</label>
+    <input type="file" id="fileInput" accept=".txt">
+
+    <label for="numQuestions">Number of Questions (Max 20)</label>
+    <input type="number" id="numQuestions" min="1" max="20" value="5">
+
+    <button onclick="startTest()">Generate Questions</button>
+  </div>
+
+  <!-- Test Page -->
+  <div id="test" class="card">
+    <h1>Answer the Questions</h1>
+    <div class="scroll-container">
+      <form id="testForm"></form>
+    </div>
+    <button onclick="submitTest()">Submit Test</button>
+  </div>
+
+  <!-- Result Page -->
+  <div id="result" class="card">
+    <h1>Result</h1>
+    <div id="score" class="score"></div>
+    <div id="answers"></div>
+    <button onclick="goHome()">Go Home</button>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading" class="loading-overlay">
+    <div class="spinner"></div>
+    <p>Generating Questions...</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

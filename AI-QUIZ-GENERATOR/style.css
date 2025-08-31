@@ -1,0 +1,187 @@
+body {
+  font-family: 'Montserrat';
+  background-image: linear-gradient(-225deg, #231557 0%, #44107A 29%, #FF1361 67%, #FFF800 100%);
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.card {
+  background: white;
+  background-image: linear-gradient(to top, #f3e7e9 0%, #e3eeff 99%, #e3eeff 100%);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  padding: 24px;
+  width: 400px;
+  height: 600px;          /* ✅ Fixed card height */
+  max-width: 90%;
+  display: none;
+  overflow: hidden;       /* Prevent outside overflow */
+}
+
+.card.active {
+  display: block;
+  animation: fadeIn 0.4s ease;
+}
+
+.logo-container {
+  display: flex;              
+  align-items: center;         
+  justify-content: center;    
+  gap: 12px;                 
+  margin-bottom: 20px;
+}
+
+.logo {
+  width: 80px;
+  height: auto;
+  margin-bottom: 10px;
+}
+
+.main-title {
+  font-size: 26px;
+  font-weight: bold;
+  color: #060606;
+
+   margin-bottom: 0.2rem;
+}
+.title-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;   
+}
+
+.secondary-title {
+  font-size: 1.2rem;
+  font-weight: 400;
+  text-align: center;
+  margin-top: 0;
+  color: #555; 
+}
+
+.main-title, .secondary-title {
+  display: block;   
+  margin: 0;       
+  text-align: center;
+}
+
+
+h1, h2 ,h3 {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  margin: 12px 0 6px;
+  font-weight: 500;
+}
+
+input[type="file"], input[type="number"] {
+  width: 95%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+button {
+  font-family: 'Montserrat';
+  background: #080808;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  margin-top: 16px;
+  width: 100%;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background: #ffc400;
+  color: #000000;
+}
+
+.question {
+  margin-bottom: 20px;
+}
+
+.options label {
+  display: block;
+  padding: 6px 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  margin-top: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.options input {
+  margin-right: 8px;
+}
+
+.options label:hover {
+  background: #f0f0ff;
+}
+
+.score {
+  font-size: 28px;
+  font-weight: bold;
+  color: #000000;
+  text-align: center;
+  margin: 20px 0;
+  animation: pop 0.6s ease;
+}
+
+/* ✅ Scrollable questions inside fixed card */
+.scroll-container {
+  height: 420px;    /* Leaves space for heading + button */
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pop {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.answer {
+  margin: 6px 0;
+  color: #444;
+}
+
+.loading-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  color: #fff;
+  font-size: 1.2rem;
+  z-index: 1000;
+  display: none;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #fff;
+  border-top: 4px solid transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 15px;
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
