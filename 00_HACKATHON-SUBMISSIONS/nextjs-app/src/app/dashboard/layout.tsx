@@ -1,5 +1,7 @@
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
-import { Hamburger, Menu } from "lucide-react"
+import { Sheet, SheetContent, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import { UserButton } from "@clerk/nextjs"
+import { Menu, Sparkle } from "lucide-react"
+import Link from "next/link"
 import React from "react"
 
 export default function DashboardLayout({ children }: {
@@ -9,15 +11,21 @@ export default function DashboardLayout({ children }: {
         <div className="p-4">
             <Sheet>
                 <SheetTrigger>
-                    <Menu/>                    
+                    <Menu />
                 </SheetTrigger>
                 <SheetContent side="left">
                     <SheetHeader>
                         <SheetTitle>Reaver</SheetTitle>
-                        <SheetDescription>
 
-                        </SheetDescription>
                     </SheetHeader>
+                    <Link href={"/dashboard/prompt"} className="flex flex-row w-full gap-x-2 justify-center items-center">
+                        <Sparkle />
+                        <h1 className="text-center">Generate</h1>
+                    </Link>
+                    <SheetFooter className="mb-12 mx-6 flex flex-row items-center justify-center">
+                        <UserButton />
+                        Your Account
+                    </SheetFooter>
                 </SheetContent>
             </Sheet>
             {children}

@@ -1,12 +1,12 @@
-import Link from "next/link";
+import { currentUser } from "@clerk/nextjs/server";
+import { redirect } from "next/navigation";
 
-export default function Page() {
-    return( 
-        <>
-         <h1>Dashboard Page</h1>
-          <Link href={'/dashboard/prompt'}>
-          Prompt Page
-         </Link>
-        </>
-    )
+export default async function Page() {
+    const user = await currentUser()
+
+    if(user) {
+        redirect("/dashboard/prompt")
+    } else {
+        redirect("/")
+    }
 }

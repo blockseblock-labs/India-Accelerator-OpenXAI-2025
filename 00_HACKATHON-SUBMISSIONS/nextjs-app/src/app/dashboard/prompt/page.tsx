@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Loader } from "lucide-react";
 import Image from "next/image";
+import { UserButton } from "@clerk/nextjs";
 
 
 
@@ -75,6 +76,7 @@ export default function PromptPage() {
 
     return (
         <div className="max-w-md mx-auto mt-10 p-6 border rounded-lg shadow bg-background">
+            <UserButton/>
             <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
                     <Label htmlFor="prompt">Prompt</Label>
