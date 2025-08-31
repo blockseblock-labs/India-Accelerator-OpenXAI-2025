@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎭 Voice Expression Character</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      background: linear-gradient(to right, #a855f7, #ec4899, #ef4444);
+      color: white;
+    }
+    h1 {
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+    }
+    .character {
+      position: relative;
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    }
+    .character img {
+      width: 300px;
+      height: 300px;
+    }
+    .speech-bubble {
+      position: absolute;
+      top: -50px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #facc15;
+      color: black;
+      padding: 10px 15px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      max-width: 250px;
+      text-align: center;
+      font-weight: 600;
+    }
+    .buttons {
+      margin-top: 20px;
+      display: flex;
+      gap: 12px;
+    }
+    button {
+      padding: 10px 20px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: background 0.3s;
+    }
+    .start { background: #22c55e; }
+    .start:hover { background: #16a34a; }
+    .stop { background: #ef4444; }
+    .stop:hover { background: #dc2626; }
+    .reset { background: #3b82f6; }
+    .reset:hover { background: #2563eb; }
+  </style>
+</head>
+<body>
+  <h1>🎭 Voice Expression Character</h1>
+
+  <div class="character">
+    <img id="face" src="assets/neutral.png" alt="Expression" />
+    <div id="bubble" class="speech-bubble">👋 Hi, press Start and talk to me!</div>
+  </div>
+
+  <p id="status">🛑 Stopped</p>
+
+  <div class="buttons">
+    <button class="start" onclick="startListening()">▶ Start</button>
+    <button class="stop" onclick="stopListening()">⏹ Stop</button>
+    <button class="reset" onclick="resetCharacter()">🔄 Reset</button>
+  </div>
+
+  <script>
+    const face = document.getElementById("face");
+    const bubble = document.getElementById("bubble");
+    const status = document.getElementById("status");
+
+    const faces = {
+      happy: "assets/happy.png",
+      sad: "assets/sad.png",
+      angry: "assets/angry.png",
+      excited: "assets/excited.png",
+      surprised: "assets/surprised.png",
+      neutral: "assets/neutral.png",
+    };
+
+    let recognition;
+    let listening = false;
+
+    if ("webkitSpeechRecognition" in window) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      recognition = new SpeechRecognition();
+      recognition.continuous = true;
+      recognition.interimResults = false;
+      recognition.lang = "en-US";
+
+      recognition.onstart = () => {
+        listening = true;
+        status.textContent = "🎤 Listening...";
+      };
+
+      recognition.onend = () => {
+        listening = false;
+        status.textContent = "🛑 Stopped";
+      };
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[event.results.length - 1][0].transcript.toLowerCase();
+        console.log("Heard:", transcript);
+        recognition.stop();
+
+        if (transcript.includes("hello") || transcript.includes("hi") || transcript.includes("happy")) {
+          face.src = faces.happy;
+          reply("Hi, I am here. How can I help you?");
+        } else if (transcript.includes("sad")) {
+          face.src = faces.sad;
+          reply("Oh, I am sorry to hear that.");
+        } else if (transcript.includes("angry")) {
+          face.src = faces.angry;
+          reply("Grr! I am angry now.");
+        } else if (transcript.includes("excited")) {
+          face.src = faces.excited;
+          reply("Yay! That sounds amazing!");
+        } else if (transcript.includes("surprised")) {
+          face.src = faces.surprised;
+          reply("Wow! That’s surprising.");
+        } else if (transcript.includes("reset")) {
+          face.src = faces.neutral;
+          reply("Reset to normal.");
+        } else {
+          face.src = faces.neutral;
+          reply("");
+        }
+      };
+    } else {
+      alert("Speech Recognition not supported in this browser");
+    }
+
+    function reply(message) {
+      bubble.textContent = message;
+      const speech = new SpeechSynthesisUtterance(message);
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(speech);
+    }
+
+    function startListening() {
+      if (recognition && !listening) {
+        recognition.start();
+      }
+    }
+
+    function stopListening() {
+      if (recognition && listening) {
+        recognition.stop();
+      }
+    }
+
+    function resetCharacter() {
+      face.src = faces.neutral;
+      bubble.textContent = "👋 Hi, press Start and talk to me!";
+      window.speechSynthesis.cancel();
+    }
+  </script>
+</body>
+</html>
