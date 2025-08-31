@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { Poppins } from "next/font/google"; // ✅ Import Poppins from Google Fonts
 import "./globals.css";
 
-const inter = localFont({
-  src: "./InterVariable.ttf",
+// ✅ Load Poppins with selected weights
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "600", "800"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -21,8 +24,8 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={inter.className}>
-        <div className="min-h-screen bg-black text-white">{children}</div>
+      <body className={`${poppins.className} bg-black text-white`}>
+        <div className="min-h-screen font-sans">{children}</div>
       </body>
     </html>
   );
