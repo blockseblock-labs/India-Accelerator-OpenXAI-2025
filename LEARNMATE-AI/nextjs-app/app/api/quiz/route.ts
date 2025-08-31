@@ -1,14 +1,19 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest, NextResponse } from 'next/server';
 
 export async function POST(req: NextRequest) {
   try {
-    const { text } = await req.json()
+    let body: any;
+    try {
+      body = await req.json();
+    } catch {
+      return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 });
+    }
 
-    if (!text) {
-      return NextResponse.json(
-        { error: 'Text is required' },
-        { status: 400 }
-      )
+    const { text, notes } = body || {};
+    const input = (notes ?? text ?? '').trim();
+
+    if (!input) {
+      return NextResponse.json({ error: 'Text is required' }, { status: 400 });
     }
 
     const prompt = `Create a quiz from the following text. Generate 4-6 multiple choice questions in JSON format with the following structure:
@@ -25,53 +30,56 @@ export async function POST(req: NextRequest) {
 
 Make questions challenging but fair, with plausible distractors for incorrect options.
 
-Text: ${text}`
+Text: ${input}`;
 
     const response = await fetch('http://localhost:11434/api/generate', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: 'llama3.2:1b',
-        prompt: prompt,
+        model: 'llama3:latest',
+        prompt,
         stream: false,
       }),
-    })
+    });
 
     if (!response.ok) {
-      throw new Error('Failed to get response from Ollama')
+      const errText = await response.text();
+      return NextResponse.json(
+        { error: 'Failed to get response from Ollama', details: errText },
+        { status: 500 }
+      );
     }
 
-    const data = await response.json()
-    
+    const data = await response.json();
+
     try {
-      // Try to parse JSON from the response
-      const quizMatch = data.response.match(/\{[\s\S]*\}/)
-      if (quizMatch) {
-        const quizData = JSON.parse(quizMatch[0])
-        return NextResponse.json(quizData)
+      const raw = String(data?.response ?? '');
+
+      // Extract the JSON object between the first '{' and the last '}'
+      const start = raw.indexOf('{');
+      const end = raw.lastIndexOf('}');
+      if (start !== -1 && end !== -1 && end > start) {
+        const jsonStr = raw.slice(start, end + 1);
+        const quizData = JSON.parse(jsonStr);
+        return NextResponse.json(quizData);
       }
     } catch (parseError) {
-      console.log('Could not parse JSON, returning formatted response')
+      console.error('Failed to parse quiz JSON:', parseError);
     }
 
-    // Fallback: create a simple quiz structure
+    // Fallback if parsing fails
     return NextResponse.json({
       quiz: [
         {
-          question: "What is the main topic of the provided text?",
-          options: ["Topic A", "Topic B", "Topic C", "Topic D"],
+          question: 'What is the main topic of the provided text?',
+          options: ['Topic A', 'Topic B', 'Topic C', 'Topic D'],
           correct: 0,
-          explanation: data.response || 'Generated from your text'
-        }
-      ]
-    })
+          explanation: data?.response || 'Generated from your text',
+        },
+      ],
+    });
   } catch (error) {
-    console.error('Quiz API error:', error)
-    return NextResponse.json(
-      { error: 'Failed to generate quiz' },
-      { status: 500 }
-    )
+    console.error('Quiz API error:', error);
+    return NextResponse.json({ error: 'Failed to generate quiz' }, { status: 500 });
   }
-} 
+}

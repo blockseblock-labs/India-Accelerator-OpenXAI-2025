@@ -1,46 +1,58 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest, NextResponse } from 'next/server';
 
 export async function POST(req: NextRequest) {
   try {
-    const { question } = await req.json()
+    const body = await req.json();
+    const { message, history = [] } = body;
 
-    if (!question) {
+    if (!message) {
       return NextResponse.json(
-        { error: 'Question is required' },
+        { error: 'Message is required' },
         { status: 400 }
-      )
+      );
     }
 
-    const prompt = `You are a helpful study buddy AI. Answer the following question in a clear, educational way. Provide explanations, examples, and encourage learning. Be friendly and supportive.
+    // Build the prompt with history
+    const prompt = `You are a helpful study buddy. Answer clearly and concisely.
 
-Question: ${question}`
+Conversation history:
+${Array.isArray(history) 
+  ? history.map((m: { role: string; content: string }) => `- ${m.role}: ${m.content}`).join("\n") 
+  : ""}
 
+User: ${message}
+
+Answer:`;
+
+    // Call Ollama running locally
     const response = await fetch('http://localhost:11434/api/generate', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: 'llama3.2:1b',
-        prompt: prompt,
+        model: 'llama3:latest',
+        prompt,
         stream: false,
       }),
-    })
+    });
 
     if (!response.ok) {
-      throw new Error('Failed to get response from Ollama')
+      const errorText = await response.text();
+      console.error('Ollama API error:', errorText);
+      return NextResponse.json(
+        { error: 'Failed to get response from Ollama', details: errorText },
+        { status: 500 }
+      );
     }
 
-    const data = await response.json()
-    
-    return NextResponse.json({ 
-      answer: data.response || 'I could not process your question. Please try again!' 
-    })
-  } catch (error) {
-    console.error('Study Buddy API error:', error)
+    const data = await response.json();
+    const reply = data.response?.trim() || "(no reply)";
+
+    return NextResponse.json({ reply }, { status: 200 });
+  } catch (error: any) {
+    console.error('Study Buddy API error:', error);
     return NextResponse.json(
-      { error: 'Failed to get study buddy response' },
+      { error: 'Failed to generate study buddy response', details: error.message },
       { status: 500 }
-    )
+    );
   }
-} 
+}
