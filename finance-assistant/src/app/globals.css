@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+:root {
+--bg: 250 250 250;
+}
+
+
+html, body, #__next { height: 100%; }
+body {
+@apply bg-white text-gray-900;
+}
+
+
+.container-page {
+@apply max-w-6xl mx-auto p-4 md:p-8;
+}
