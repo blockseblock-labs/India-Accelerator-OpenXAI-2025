@@ -1,0 +1,39 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+provider = "prisma-client-js"
+}
+
+
+datasource db {
+provider = "sqlite"
+url = env("DATABASE_URL")
+}
+
+
+model Transaction {
+id Int @id @default(autoincrement())
+createdAt DateTime @default(now())
+date DateTime
+category String
+description String
+amount Decimal @db.Decimal(10,2)
+type TransactionType // INCOME or EXPENSE
+}
+
+
+enum TransactionType {
+INCOME
+EXPENSE
+}
+
+
+model Budget {
+id Int @id @default(autoincrement())
+month Int
+year Int
+amount Decimal @db.Decimal(10,2)
+createdAt DateTime @default(now())
+@@unique([month, year])
+}
