@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+html, body {
+  height: 100vh;
+  padding: 0;
+  margin: 0;
+  background-color: var(--foreground);
+  color: var(--background);
+}
+
+.Scroller::-webkit-scrollbar{
+  display: none;
+}
