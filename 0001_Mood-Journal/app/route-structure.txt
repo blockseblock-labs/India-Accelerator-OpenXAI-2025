@@ -1,0 +1,11 @@
+app/
+├── (auth)/
+│   ├── login/
+│   │   └── page.tsx
+│   └── register/
+│       └── page.tsx
+├── (dashboard)/
+│   └── journal/
+│       └── page.tsx
+├── layout.tsx
+└── page.tsx
