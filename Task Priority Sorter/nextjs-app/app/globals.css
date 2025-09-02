@@ -1,0 +1,141 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background-color: #111827; /* gray-900 */
+}
+
+/* Custom bounce delay for dots */
+.delay-150 {
+  animation-delay: 150ms;
+}
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+
+
+body {
+  font-family: Arial, sans-serif;
+  background: #121212;
+  color: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px;
+  min-height: 100vh;
+}
+
+/* Container */
+.chat-container {
+  width: 100%;
+  max-width: 600px;
+  background: #1e1e1e;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.chat-header {
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  color: #00d09c;
+}
+
+.chat-box {
+  flex: 1;
+  min-height: 300px;
+  max-height: 400px;
+  overflow-y: auto;
+  background: #262626;
+  border-radius: 8px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.message {
+  padding: 10px 14px;
+  border-radius: 8px;
+  max-width: 75%;
+  word-wrap: break-word;
+}
+
+.message.user {
+  background: #00d09c;
+  color: #000;
+  align-self: flex-end;
+}
+
+.message.ai {
+  background: #333;
+  align-self: flex-start;
+  color: #f5f5f5;
+}
+
+/* Input */
+.chat-input {
+  display: flex;
+  gap: 10px;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  background: #2c2c2c;
+  color: #f5f5f5;
+}
+
+.chat-input button {
+  padding: 12px 18px;
+  background: #00d09c;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.chat-input button:hover {
+  background: #00a87d;
+}
+
+/* Loading dots */
+.loading-dots {
+  display: inline-block;
+  font-size: 20px;
+  color: #aaa;
+}
+
+.loading-dots span {
+  opacity: 0;
+  animation: blink 1.5s infinite;
+}
+
+.loading-dots span:nth-child(1) { animation-delay: 0s; }
+.loading-dots span:nth-child(2) { animation-delay: 0.3s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes blink {
+  0%, 80%, 100% { opacity: 0; }
+  40% { opacity: 1; }
+}
