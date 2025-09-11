@@ -1,0 +1,4 @@
+llama3.2:1b 
+You are an AI article generator.
+Task: Write a short, unique article about the following topic: {{topic}}
+Make it clear, concise, and original. Keep it under 200 words.
