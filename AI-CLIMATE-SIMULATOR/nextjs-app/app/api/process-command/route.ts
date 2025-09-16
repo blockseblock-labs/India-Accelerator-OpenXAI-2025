@@ -1,20 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
 
+const GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions";
+const GROQ_API_KEY = process.env.GROQ_API_KEY;
+
 export async function POST(request: NextRequest) {
   try {
     const {
       command,
       currentMetrics,
       pollutionLevel,
-      model = "deepseek-r1:8b",
+      model = "llama3-8b-8192",
     } = await request.json();
 
-    // Check for catastrophic events
+    // Catastrophic event detection
     const lowerCommand = command.toLowerCase();
     let specialEvent = null;
     let isCatastrophic = false;
     let catastrophicType = "";
-
     if (
       lowerCommand.includes("meteor") ||
       lowerCommand.includes("asteroid") ||
@@ -52,7 +54,7 @@ export async function POST(request: NextRequest) {
       catastrophicType = "god";
     }
 
-    // Adjust prompt based on model
+    // Prompt construction (same as before)
     const isQwen = model.includes("qwen");
     const isDeepseekSmall =
       model.includes("deepseek-r1:1.5b") || model.includes("deepseek-r1:7b");
@@ -175,45 +177,33 @@ ${
 }
 `;
 
-    // Call Ollama with the selected model
-    const ollamaResponse = await fetch("http://127.0.0.1:11434/api/generate", {
+    // Call Groq API
+    const groqResponse = await fetch(GROQ_API_URL, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        "Authorization": `Bearer ${GROQ_API_KEY}`,
       },
       body: JSON.stringify({
-        model: model,
-        prompt: prompt,
-        stream: false,
+        model,
+        messages: [
+          { role: "system", content: "You are an environmental AI expert analyzing the impact of human actions on Earth. Respond ONLY with a valid JSON object as described." },
+          { role: "user", content: prompt }
+        ],
+        max_tokens: 1024,
+        temperature: 0.2
       }),
     });
 
-    if (!ollamaResponse.ok) {
-      throw new Error(`Ollama request failed: ${ollamaResponse.statusText}`);
+    if (!groqResponse.ok) {
+      throw new Error(`Groq request failed: ${groqResponse.statusText}`);
     }
 
-    const ollamaData = await ollamaResponse.json();
-    let responseText = ollamaData.response;
+    const groqData = await groqResponse.json();
+    let responseText = groqData.choices?.[0]?.message?.content || "";
 
-    // Debug logging for deepseek models
-    if (
-      model.includes("deepseek-r1:1.5b") ||
-      model.includes("deepseek-r1:7b")
-    ) {
-      console.log("=== DEEPSEEK RESPONSE DEBUG ===");
-      console.log("Model:", model);
-      console.log("Special Event:", specialEvent);
-      console.log("Full response:", responseText);
-      console.log("Response length:", responseText.length);
-      console.log("Contains <think>:", responseText.includes("<think>"));
-      console.log("Contains {:", responseText.includes("{"));
-      console.log("Contains }:", responseText.includes("}"));
-      console.log("=== END DEBUG ===");
-    }
-
-    // Try to extract JSON from the response with multiple strategies
+    // === Robust JSON extraction and fallback logic (from working Ollama code) ===
     let parsedResponse = null;
-
     // Strategy 1: Look for JSON object
     const jsonMatch = responseText.match(/\{[\s\S]*\}/);
     if (jsonMatch) {
@@ -223,7 +213,6 @@ ${
         console.log("JSON parse failed for matched content:", jsonMatch[0]);
       }
     }
-
     // Strategy 2: If no JSON found, try to parse the entire response
     if (!parsedResponse) {
       try {
@@ -232,7 +221,6 @@ ${
         console.log("Full response parse failed:", responseText);
       }
     }
-
     // Strategy 3: Handle Qwen's think tags and extract JSON from within
     if (!parsedResponse && responseText.includes("<think>")) {
       // Remove think tags and try to find JSON
@@ -251,7 +239,6 @@ ${
         }
       }
     }
-
     // Strategy 4: Handle deepseek-r1:1.5b responses with explanations
     if (
       !parsedResponse &&
@@ -272,12 +259,10 @@ ${
         }
       }
     }
-
     // Strategy 5: If still no JSON, create a fallback response
     if (!parsedResponse) {
       console.log("Creating fallback response for model:", model);
       console.log("Response that failed to parse:", responseText);
-
       // Create a more intelligent fallback based on the command
       const commandLower = command.toLowerCase();
       let co2Increase = 20;
@@ -287,7 +272,6 @@ ${
       let animalLoss = 5000000;
       let plantLoss = 10000000;
       let pollutionIncrease = 3;
-
       // Adjust based on command type
       if (
         commandLower.includes("car") ||
@@ -325,7 +309,6 @@ ${
         pollutionIncrease = 15;
         humanLoss = 2000000;
       }
-
       // For catastrophic events, ensure they have appropriate impact
       if (isCatastrophic) {
         if (catastrophicType === "nuclear") {
@@ -371,7 +354,6 @@ ${
           pollutionIncrease = 0 - pollutionLevel; // Reset to 0%
         }
       }
-
       parsedResponse = {
         analysis: `The command "${command}" will have environmental consequences. ${responseText.substring(
           0,
@@ -458,23 +440,6 @@ ${
       ),
     };
 
-    // Log any unusual AI responses for debugging
-    if (
-      isCatastrophic &&
-      validatedMetrics.humanPopulation > currentMetrics.humanPopulation
-    ) {
-      console.log(
-        "AI WARNING: Catastrophic event increased human population - this seems incorrect"
-      );
-      console.log("Event:", catastrophicType);
-      console.log(
-        "Population change:",
-        currentMetrics.humanPopulation,
-        "→",
-        validatedMetrics.humanPopulation
-      );
-    }
-
     const validatedPollutionLevel = Math.max(
       0,
       Math.min(parsedResponse.pollutionLevel || pollutionLevel, 100)
@@ -483,7 +448,6 @@ ${
     // Create before/after comparison for the analysis
     const createComparisonText = () => {
       const changes = [];
-
       if (validatedMetrics.co2Level !== currentMetrics.co2Level) {
         const change = validatedMetrics.co2Level - currentMetrics.co2Level;
         const direction = change > 0 ? "↑" : "↓";
@@ -491,7 +455,6 @@ ${
           `CO₂: ${currentMetrics.co2Level}ppm ${direction} ${validatedMetrics.co2Level}ppm`
         );
       }
-
       if (validatedMetrics.toxicityLevel !== currentMetrics.toxicityLevel) {
         const change =
           validatedMetrics.toxicityLevel - currentMetrics.toxicityLevel;
@@ -500,7 +463,6 @@ ${
           `Air Toxicity: ${currentMetrics.toxicityLevel}% ${direction} ${validatedMetrics.toxicityLevel}%`
         );
       }
-
       if (validatedMetrics.temperature !== currentMetrics.temperature) {
         const change =
           validatedMetrics.temperature - currentMetrics.temperature;
@@ -509,7 +471,6 @@ ${
           `Temperature: ${currentMetrics.temperature}°C ${direction} ${validatedMetrics.temperature}°C`
         );
       }
-
       if (validatedMetrics.humanPopulation !== currentMetrics.humanPopulation) {
         const change =
           validatedMetrics.humanPopulation - currentMetrics.humanPopulation;
@@ -518,7 +479,6 @@ ${
           `Humans: ${currentMetrics.humanPopulation.toLocaleString()} ${direction} ${validatedMetrics.humanPopulation.toLocaleString()}`
         );
       }
-
       if (
         validatedMetrics.animalPopulation !== currentMetrics.animalPopulation
       ) {
@@ -529,7 +489,6 @@ ${
           `Animals: ${currentMetrics.animalPopulation.toLocaleString()} ${direction} ${validatedMetrics.animalPopulation.toLocaleString()}`
         );
       }
-
       if (validatedMetrics.plantPopulation !== currentMetrics.plantPopulation) {
         const change =
           validatedMetrics.plantPopulation - currentMetrics.plantPopulation;
@@ -538,7 +497,6 @@ ${
           `Plants: ${currentMetrics.plantPopulation.toLocaleString()} ${direction} ${validatedMetrics.plantPopulation.toLocaleString()}`
         );
       }
-
       if (validatedMetrics.oceanAcidity !== currentMetrics.oceanAcidity) {
         const change =
           validatedMetrics.oceanAcidity - currentMetrics.oceanAcidity;
@@ -547,7 +505,6 @@ ${
           `Ocean pH: ${currentMetrics.oceanAcidity} ${direction} ${validatedMetrics.oceanAcidity}`
         );
       }
-
       if (validatedMetrics.iceCapMelting !== currentMetrics.iceCapMelting) {
         const change =
           validatedMetrics.iceCapMelting - currentMetrics.iceCapMelting;
@@ -556,7 +513,6 @@ ${
           `Ice Melting: ${currentMetrics.iceCapMelting}% ${direction} ${validatedMetrics.iceCapMelting}%`
         );
       }
-
       if (validatedPollutionLevel !== pollutionLevel) {
         const change = validatedPollutionLevel - pollutionLevel;
         const direction = change > 0 ? "↑" : "↓";
@@ -564,7 +520,6 @@ ${
           `Pollution: ${pollutionLevel}% ${direction} ${validatedPollutionLevel}%`
         );
       }
-
       return changes.length > 0 ? `\n\n📊 Changes:\n${changes.join("\n")}` : "";
     };
 
@@ -579,19 +534,6 @@ ${
       pollutionLevel: validatedPollutionLevel,
       specialEvent: parsedResponse.specialEvent || specialEvent,
     };
-
-    // Debug logging for final response
-    if (
-      model.includes("deepseek-r1:1.5b") ||
-      model.includes("deepseek-r1:7b")
-    ) {
-      console.log("=== FINAL RESPONSE DEBUG ===");
-      console.log("Model:", model);
-      console.log("Final specialEvent:", finalResponse.specialEvent);
-      console.log("Parsed specialEvent:", parsedResponse.specialEvent);
-      console.log("Original specialEvent:", specialEvent);
-      console.log("=== END FINAL DEBUG ===");
-    }
 
     return NextResponse.json(finalResponse);
   } catch (error) {
