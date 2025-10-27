@@ -1,0 +1,272 @@
+[
+  {
+    "id": "TXN20220",
+    "amount": 6391,
+    "merchant": "Starbucks",
+    "location": "NY",
+    "status": "Fraud",
+    "reason": "High amount for a coffee purchase from an unverified location",
+    "timestamp": 1756398424936
+  },
+  {
+    "id": "TXN34704",
+    "amount": 4758,
+    "merchant": "Starbucks",
+    "location": "TX",
+    "status": "Normal",
+    "reason": "Transaction details are consistent and do not indicate any fraudulent activity.",
+    "timestamp": 1756398438458
+  },
+  {
+    "id": "TXN79823",
+    "amount": 4798,
+    "merchant": "Walmart",
+    "location": "TX",
+    "status": "Normal",
+    "reason": "Transaction details are valid and consistent with typical Walmart transactions in Texas.",
+    "timestamp": 1756398452378
+  },
+  {
+    "id": "TXN61737",
+    "amount": 6578,
+    "merchant": "BestBuy",
+    "location": "NJ",
+    "status": "Fraud",
+    "reason": "The transaction amount of $6578 from BestBuy in NJ is unusually high, indicating potential fraud.",
+    "timestamp": 1756398461611
+  },
+  {
+    "id": "TXN9472",
+    "amount": 5045,
+    "merchant": "CryptoX",
+    "location": "CA",
+    "status": "Fraud",
+    "reason": "Unusual amount and lack of clear purchase context",
+    "timestamp": 1756398475345
+  },
+  {
+    "id": "TXN90961",
+    "amount": 6737,
+    "merchant": "Luxury Cars",
+    "location": "CA",
+    "status": "Normal",
+    "reason": "No suspicious activity detected",
+    "timestamp": 1756398491672
+  },
+  {
+    "id": "TXN77286",
+    "amount": 5460,
+    "merchant": "CryptoX",
+    "location": "NJ",
+    "status": "Normal",
+    "reason": "Transaction amount and merchant location appear legitimate",
+    "timestamp": 1756398506135
+  },
+  {
+    "id": "TXN54718",
+    "amount": 6634,
+    "merchant": "Amazon",
+    "location": "CA",
+    "status": "Normal",
+    "reason": "Transaction appears to be a legitimate purchase from Amazon with no suspicious activity detected.",
+    "timestamp": 1756398669630
+  },
+  {
+    "id": "TXN89284",
+    "amount": 3956,
+    "merchant": "Amazon",
+    "location": "NY",
+    "status": "Normal",
+    "reason": "Transaction appears to be legitimate and within normal parameters.",
+    "timestamp": 1756399946220
+  },
+  {
+    "id": "TXN70078",
+    "amount": 2088,
+    "merchant": "Starbucks",
+    "location": "NY",
+    "status": "Fraud",
+    "reason": "High amount and suspicious merchant location",
+    "timestamp": 1756456519542
+  },
+  {
+    "id": "TXN20054",
+    "amount": 3980,
+    "merchant": "Walmart",
+    "location": "TX",
+    "status": "Normal",
+    "reason": "No reason provided",
+    "timestamp": 1756456528795
+  },
+  {
+    "id": "TXN62341",
+    "amount": 1590,
+    "merchant": "Walmart",
+    "location": "TX",
+    "status": "Normal",
+    "reason": "Transaction amount and merchant information appear legitimate.",
+    "timestamp": 1756456535997
+  },
+  {
+    "id": "TXN60844",
+    "amount": 7932,
+    "merchant": "Starbucks",
+    "location": "FL",
+    "status": "Normal",
+    "reason": "Transaction amount and merchant location are within expected ranges.",
+    "timestamp": 1756456553003
+  },
+  {
+    "id": "TXN71535",
+    "amount": 4719,
+    "merchant": "Luxury Cars",
+    "location": "WA",
+    "status": "Fraud",
+    "reason": "Transaction amount ($4719) is unusually high for a luxury car purchase in Washington (WA). Further investigation required.",
+    "timestamp": 1756460437027
+  },
+  {
+    "id": "TXN75305",
+    "amount": 500,
+    "merchant": "BestBuy",
+    "location": "NY",
+    "status": "Normal",
+    "reason": "Transaction amount and merchant are within normal limits.",
+    "timestamp": 1756460446099
+  },
+  {
+    "id": "TXN23303",
+    "amount": 7203,
+    "merchant": "Luxury Cars",
+    "location": "NJ",
+    "status": "Normal",
+    "reason": "Transaction appears to be genuine and within normal limits.",
+    "timestamp": 1756460457578
+  },
+  {
+    "id": "TXN10859",
+    "amount": 7511,
+    "merchant": "BestBuy",
+    "location": "WA",
+    "status": "Normal",
+    "reason": "Transaction amount and merchant information are valid.",
+    "timestamp": 1756463586117
+  },
+  {
+    "id": "TXN59629",
+    "amount": 2296,
+    "merchant": "Starbucks",
+    "location": "WA",
+    "status": "Normal",
+    "reason": "Transaction details are consistent with typical Starbucks transactions.",
+    "timestamp": 1756466723086
+  },
+  {
+    "id": "TXN8396",
+    "amount": 3506,
+    "merchant": "Amazon",
+    "location": "NJ",
+    "status": "Normal",
+    "reason": "Transaction amount and merchant are within normal limits.",
+    "timestamp": 1756466757147
+  },
+  {
+    "id": "TXN75748",
+    "amount": 4697,
+    "merchant": "Luxury Cars",
+    "location": "TX",
+    "status": "Normal",
+    "reason": "No reason provided",
+    "timestamp": 1756478965588
+  },
+  {
+    "id": "TXN86286",
+    "amount": 6565,
+    "merchant": "Luxury Cars",
+    "location": "CA",
+    "status": "Normal",
+    "reason": "Transaction appears to be legitimate based on available information.",
+    "timestamp": 1756623300412
+  },
+  {
+    "id": "TXN49097",
+    "amount": 749,
+    "merchant": "Walmart",
+    "location": "NJ",
+    "status": "Normal",
+    "reason": "Transaction amount and merchant are consistent with typical Walmart transactions in NJ.",
+    "timestamp": 1756623305587
+  },
+  {
+    "id": "TXN99854",
+    "amount": 1556,
+    "merchant": "Walmart",
+    "location": "NY",
+    "status": "Normal",
+    "reason": "Transaction details match expected patterns and values.",
+    "timestamp": 1756623410295
+  },
+  {
+    "id": "TXN25718",
+    "amount": 1022,
+    "merchant": "BestBuy",
+    "location": "TX",
+    "status": "Normal",
+    "reason": "Transaction amount and merchant details are consistent with normal transactions.",
+    "timestamp": 1756623638293
+  },
+  {
+    "id": "TXN57323",
+    "amount": 1267,
+    "merchant": "Starbucks",
+    "location": "CA",
+    "status": "Normal",
+    "reason": "Transaction amount and merchant information match expected values",
+    "timestamp": 1756624828672
+  },
+  {
+    "id": "TXN34146",
+    "amount": 509,
+    "merchant": "Amazon",
+    "location": "NY",
+    "status": "Normal",
+    "reason": "No reason provided",
+    "timestamp": 1756626822711
+  },
+  {
+    "id": "TXN11849",
+    "amount": 48,
+    "merchant": "Amazon",
+    "location": "NJ",
+    "status": "Normal",
+    "reason": "The transaction appears to be legitimate based on available information.",
+    "timestamp": 1756626833017
+  },
+  {
+    "id": "TXN61509",
+    "amount": 893,
+    "merchant": "BestBuy",
+    "location": "NY",
+    "status": "Fraud",
+    "reason": "Amount and merchant combination is suspicious",
+    "timestamp": 1756626893072
+  },
+  {
+    "id": "TXN66432",
+    "amount": 6394,
+    "merchant": "CryptoX",
+    "location": "TX",
+    "status": "Normal",
+    "reason": "No reason provided",
+    "timestamp": 1756626899985
+  },
+  {
+    "id": "TXN87493",
+    "amount": 2756,
+    "merchant": "BestBuy",
+    "location": "WA",
+    "status": "Normal",
+    "reason": "Transaction amount and merchant details appear legitimate.",
+    "timestamp": 1756626918160
+  }
+]
